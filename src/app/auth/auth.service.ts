@@ -10,14 +10,14 @@ import { UIService } from '../shared/ui.service';
 @Injectable()
 export class AuthService {
   authChange = new Subject<boolean>();
-  private user!: User | null;
+  private readonly user!: User | null;
   private isAuthenticated = false;
 
   constructor(
-    private router: Router,
-    private fireAuth: AngularFireAuth,
-    private snackbar: MatSnackBar,
-    private uiService:UIService
+    private readonly router: Router,
+    private readonly fireAuth: AngularFireAuth,
+    private readonly snackbar: MatSnackBar,
+    private readonly uiService:UIService
   ) {}
 
   registerUser(authData: AuthData) {

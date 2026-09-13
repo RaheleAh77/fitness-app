@@ -9,7 +9,7 @@ import { TrainingService } from './training.service';
 export class TrainingComponent implements OnInit {
   ongoingTraining: boolean = false;
 
-  constructor(private trainingService: TrainingService) {}
+  constructor(private readonly trainingService: TrainingService) {}
 
   ngOnInit(): void {
     this.trainingService.exerciseChanged.subscribe((exercise) => {

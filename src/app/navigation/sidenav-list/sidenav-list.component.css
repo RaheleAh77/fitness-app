@@ -1,0 +1,42 @@
+mat-sidenav {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+mat-nav-list {
+  padding: 1rem 0;
+}
+
+mat-nav-list a {
+  color: var(--text-secondary) !important;
+  font-weight: 500;
+  border-radius: 8px;
+  margin: 0.25rem 1rem;
+  padding: 0.75rem 1rem !important;
+  transition: all 0.2s ease;
+}
+
+mat-nav-list a:hover {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+}
+
+mat-nav-list a.mat-list-item:focus {
+  outline: none;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+mat-nav-list mat-icon {
+  color: var(--text-muted);
+  margin-right: 0.75rem;
+}
+
+mat-nav-list a:hover mat-icon {
+  color: var(--primary);
+}
+
+.mat-divider {
+  border-top-color: var(--border) !important;
+  margin: 0.5rem 1rem;
+}

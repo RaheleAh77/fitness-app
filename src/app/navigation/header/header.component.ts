@@ -18,7 +18,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   isAuth!: boolean;
   subscription!: Subscription;
 
-  constructor(private authService: AuthService) {}
+  constructor(private readonly authService: AuthService) {}
 
   ngOnInit() {
     this.subscription = this.authService.authChange.subscribe((authStatus) => {

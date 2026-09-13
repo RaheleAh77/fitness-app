@@ -19,7 +19,7 @@ import { Subscription } from 'rxjs';
 export class SignupComponent implements OnInit, OnDestroy {
   isLoading = false;
   loadingStateSubs!: Subscription;
-  constructor(private authService: AuthService, private uiService: UIService) {}
+  constructor(private readonly authService: AuthService, private readonly uiService: UIService) {}
 
   onSubmit(form: NgForm) {
     this.authService.registerUser({

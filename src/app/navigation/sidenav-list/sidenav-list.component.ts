@@ -1,24 +1,22 @@
 import {
   Component,
   EventEmitter,
-  Output,
-  OnDestroy,
-  OnInit,
+  Output, OnInit, OnDestroy
 } from '@angular/core';
-import { AuthService } from 'src/app/auth/auth.service';
 import { Subscription } from 'rxjs';
+import { AuthService } from 'src/app/auth/auth.service';
 
 @Component({
   selector: 'app-sidenav-list',
   templateUrl: './sidenav-list.component.html',
   styleUrls: ['./sidenav-list.component.css'],
 })
-export class SidenavListComponent {
+export class SidenavListComponent implements OnInit, OnDestroy {
   @Output() closeSidenav = new EventEmitter<void>();
   isAuth!: boolean;
   subscription!: Subscription;
 
-  constructor(private authService: AuthService) {}
+  constructor(private readonly authService: AuthService) {}
 
   ngOnInit() {
     this.subscription = this.authService.authChange.subscribe((authStatus) => {

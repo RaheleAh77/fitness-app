@@ -24,7 +24,7 @@ export class PastTrainingComponent implements OnInit, AfterViewInit,OnDestroy {
   @ViewChild(MatSort) sort!: MatSort;
   private finishedExSubs!: Subscription;
 
-  constructor(private trainingService: TrainingService) {}
+  constructor(private readonly trainingService: TrainingService) {}
 
   ngOnInit(): void {
    this.finishedExSubs= this.trainingService.finishedExChanged.subscribe(
@@ -43,8 +43,6 @@ export class PastTrainingComponent implements OnInit, AfterViewInit,OnDestroy {
     this.dataSource.sort = this.sort;
     this.dataSource.paginator = this.paginator;
   }
-
-
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;

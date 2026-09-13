@@ -1,5 +1,5 @@
 import { DateAdapter } from "@angular/material/core";
-import * as jalaliMoment from "jalali-moment";
+import jalaliMoment from "jalali-moment";
 
 export const PERSIAN_DATE_FORMATS = {
   parse: {
@@ -47,7 +47,7 @@ export class MaterialPersianDateAdapter extends DateAdapter<jalaliMoment.Moment>
   }
 
   getDateNames(): string[] {
-    const valuesArray = Array(31);
+    const valuesArray = new Array(31);
     for (let i = 0; i < 31; i++) {
       valuesArray[i] = String(i + 1);
     }
@@ -83,12 +83,12 @@ export class MaterialPersianDateAdapter extends DateAdapter<jalaliMoment.Moment>
 
   createDate(year: number, month: number, date: number): jalaliMoment.Moment {
     if (month < 0 || month > 11) {
-      throw Error(
+      throw new Error(
         `Invalid month index "${month}". Month index has to be between 0 and 11.`
       );
     }
     if (date < 1) {
-      throw Error(`Invalid date "${date}". Date has to be greater than 0.`);
+      throw new Error(`Invalid date "${date}". Date has to be greater than 0.`);
     }
     const result = jalaliMoment()
       .jYear(year).jMonth(month).jDate(date)
@@ -96,10 +96,10 @@ export class MaterialPersianDateAdapter extends DateAdapter<jalaliMoment.Moment>
       .locale("fa");
 
     if (this.getMonth(result) !== month) {
-      throw Error(`Invalid date ${date} for month with index ${month}.`);
+      throw new Error(`Invalid date ${date} for month with index ${month}.`);
     }
     if (!result.isValid()) {
-      throw Error(`Invalid date "${date}" for month with index "${month}".`);
+      throw new Error(`Invalid date "${date}" for month with index "${month}".`);
     }
     return result;
   }
@@ -118,7 +118,7 @@ export class MaterialPersianDateAdapter extends DateAdapter<jalaliMoment.Moment>
   format(date: jalaliMoment.Moment, displayFormat: string): string {
     date = this.clone(date);
     if (!this.isValid(date)) {
-      throw Error("JalaliMomentDateAdapter: Cannot format invalid date.");
+      throw new Error("JalaliMomentDateAdapter: Cannot format invalid date.");
     }
     return date.format(displayFormat);
   }

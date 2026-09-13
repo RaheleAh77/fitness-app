@@ -12,7 +12,7 @@ import { Subscription } from 'rxjs';
 export class LoginComponent implements OnInit, OnDestroy {
   isLoading: boolean = false;
   loadingStateSubs!: Subscription;
-  constructor(private authService: AuthService, private uiService: UIService) {}
+  constructor(private readonly authService: AuthService, private readonly uiService: UIService) {}
 
   ngOnInit(): void {
     this.loadingStateSubs = this.uiService.loadingState.subscribe(

@@ -1,0 +1,36 @@
+mat-dialog-content {
+  color: var(--text-primary) !important;
+  padding: 1rem 0 !important;
+}
+
+mat-dialog-actions {
+  padding: 0.5rem 0 0 !important;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+button[mat-button] {
+  color: var(--text-secondary) !important;
+  border-radius: 8px;
+  padding: 0.5rem 1.5rem;
+  font-weight: 500;
+}
+
+button[mat-button]:hover {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+}
+
+button[mat-raised-button][color="warn"],
+button[mat-flat-button][color="warn"] {
+  background: var(--error) !important;
+  color: white !important;
+  border-radius: 8px;
+  padding: 0.5rem 1.5rem;
+  font-weight: 600;
+}
+
+button[mat-raised-button][color="warn"]:hover,
+button[mat-flat-button][color="warn"]:hover {
+  background: #dc2626 !important;
+}

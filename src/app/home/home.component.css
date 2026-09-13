@@ -19,9 +19,63 @@ section {
 @media only screen and (min-width: 768px) {
   .list {
     flex-direction: row;
+    flex-wrap: wrap;
   }
+}
 
-  /* section {
-    width: 25%;
-  } */
+mat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+mat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(109, 40, 217, 0.12);
+  border-color: var(--primary);
+}
+
+mat-card-title {
+  color: var(--text-primary) !important;
+  font-weight: 700 !important;
+}
+
+mat-card-content {
+  color: var(--text-secondary) !important;
+}
+
+mat-card-actions {
+  padding: 1rem !important;
+}
+
+button[mat-button],
+button[mat-raised-button],
+button[mat-flat-button],
+button[mat-stroked-button],
+button[mat-icon-button] {
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+button[mat-raised-button],
+button[mat-flat-button] {
+  background: var(--primary) !important;
+  color: white !important;
+}
+
+button[mat-raised-button]:hover,
+button[mat-flat-button]:hover {
+  background: var(--primary-hover) !important;
+}
+
+button[mat-stroked-button] {
+  border-color: var(--border) !important;
+  color: var(--text-primary) !important;
+}
+
+button[mat-stroked-button]:hover {
+  background: var(--primary-light) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
 }

@@ -9,7 +9,7 @@ import { inject, Injectable } from '@angular/core';
 
 @Injectable()
 export class PermissionService {
-  constructor(private router: Router, private authService: AuthService) {}
+  constructor(private readonly router: Router, private readonly authService: AuthService) {}
 
   canActivate(
     next: ActivatedRouteSnapshot,

@@ -12,7 +12,6 @@ import { NewTrainingComponent } from './new-training/new-training.component';
 import { CurrentTrainingComponent } from './current-training/current-training.component';
 import { PastTrainingComponent } from './past-training/past-training.component';
 import { HomeComponent } from './home/home.component';
-import { FormsModule } from '@angular/forms';
 import {
   DateAdapter,
   MAT_DATE_FORMATS,
@@ -26,7 +25,7 @@ import { HeaderComponent } from './navigation/header/header.component';
 import { SidenavListComponent } from './navigation/sidenav-list/sidenav-list.component';
 import { StopTrainingModalComponent } from './current-training/stop-training-modal/stop-training-modal.component';
 import { AuthService } from './auth/auth.service';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TrainingService } from './training/training.service';
 import { TranslationPipe } from './translation.pipe';
 import { PersianDatePipe } from './persian-date.pipe';

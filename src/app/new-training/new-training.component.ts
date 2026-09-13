@@ -1,16 +1,13 @@
 import {
   Component,
-  OnChanges,
   OnDestroy,
-  OnInit,
-  SimpleChanges,
+  OnInit
 } from '@angular/core';
-import { NgForm } from '@angular/forms';
-import { TrainingService } from '../training/training.service';
-import { Exercise } from '../training/exercise.model';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
-import { map, Observable } from 'rxjs';
+import { NgForm } from '@angular/forms';
 import { Subscription } from 'rxjs';
+import { Exercise } from '../training/exercise.model';
+import { TrainingService } from '../training/training.service';
 
 @Component({
   selector: 'app-new-training',
@@ -21,8 +18,8 @@ export class NewTrainingComponent implements OnInit, OnDestroy {
   exercises!: Exercise[] | null;
   exercisesSubscription!: Subscription;
   constructor(
-    private trainingService: TrainingService,
-    private db: AngularFirestore
+    private readonly trainingService: TrainingService,
+    private readonly db: AngularFirestore
   ) {}
 
   ngOnInit(): void {

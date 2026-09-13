@@ -1,8 +1,81 @@
 section {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin-top: 2rem;
-    gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2rem;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+mat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 4px 24px rgba(109, 40, 217, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+mat-card:hover {
+  box-shadow: 0 12px 40px rgba(109, 40, 217, 0.12);
+}
+
+mat-card-title {
+  color: var(--text-primary) !important;
+  font-weight: 700 !important;
+  text-align: center;
+}
+
+mat-card-content {
+  color: var(--text-secondary) !important;
+  text-align: center;
+  line-height: 1.8;
+}
+
+mat-card-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding-top: 1rem !important;
+}
+
+button[mat-raised-button],
+button[mat-flat-button] {
+  background: var(--primary) !important;
+  color: white !important;
+  border-radius: 8px;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+}
+
+button[mat-raised-button]:hover,
+button[mat-flat-button]:hover {
+  background: var(--primary-hover) !important;
+}
+
+button[mat-stroked-button] {
+  border-color: var(--border) !important;
+  color: var(--text-primary) !important;
+  border-radius: 8px;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+}
+
+button[mat-stroked-button]:hover {
+  background: var(--primary-light) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+}
+
+button[mat-raised-button][color="warn"],
+button[mat-flat-button][color="warn"] {
+  background: var(--error) !important;
+}
+
+button[mat-raised-button][color="warn"]:hover,
+button[mat-flat-button][color="warn"]:hover {
+  background: #dc2626 !important;
 }

@@ -1,9 +1,9 @@
-import { Component, OnInit, EventEmitter, Output } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ThemePalette } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
-import { StopTrainingModalComponent } from './stop-training-modal/stop-training-modal.component';
 import { TrainingService } from '../training/training.service';
+import { StopTrainingModalComponent } from './stop-training-modal/stop-training-modal.component';
 
 @Component({
   selector: 'app-current-training',
@@ -16,7 +16,7 @@ export class CurrentTrainingComponent implements OnInit {
   value = 0;
   timer!: any;
 
-  constructor(public dialog: MatDialog, private trainingService: TrainingService) {}
+  constructor(public dialog: MatDialog, private readonly trainingService: TrainingService) {}
 
   ngOnInit(): void {
     this.startOrResumeTraining();
