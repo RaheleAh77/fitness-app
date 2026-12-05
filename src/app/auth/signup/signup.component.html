@@ -1,72 +1,159 @@
-<section>
-  <form #singUpForm="ngForm" (ngSubmit)="onSubmit(singUpForm)">
-    <mat-form-field>
-      <input
-        type="email"
-        matInput
-        id=""
-        placeholder="ایمیل"
-        name="email"
-        required
-        email
-        #email="ngModel"
-        ngModel
-      />
-      <mat-error
-        *ngIf="
-          (email.dirty || email.touched) &&
-          email.hasError('email') &&
-          !email.hasError('required')
-        "
-      >
-        لطفا یک ایمیل معتبر وارد کنید.
-      </mat-error>
+<section class="auth-page" dir="rtl">
+  <div class="auth-shell">
+    <aside class="auth-visual" aria-label="تمرین، با برنامه">
+      <div class="auth-brand">
+        <span class="auth-brand-mark" aria-hidden="true">
+          <mat-icon>fitness_center</mat-icon>
+        </span>
+        <span class="auth-brand-name">FITNESS</span>
+      </div>
 
-      <mat-error *ngIf="email.hasError('required')">
-        ایمیل الزامی است نباید خالی باشد.
-      </mat-error>
-    </mat-form-field>
-    <mat-form-field hintLabel="رمز عبور حداقل باید شش کاراکتر داشته باشد.">
-      <input
-        type="password"
-        #password="ngModel"
-        matInput
-        id=""
-        placeholder="رمز عبور"
-        name="password"
-        required
-        minlength="6"
-        ngModel
-      />
-      <mat-hint align="end">{{ password.value?.length }} / 6</mat-hint>
-      <mat-error *ngIf="password.dirty || password.touched">
-        رمز عبور حداقل باید شش کاراکتر داشته باشد.
-      </mat-error>
-    </mat-form-field>
-    <mat-form-field appearance="fill">
-      <mat-label>یک تاریخ انتخاب کن.</mat-label>
-      <input
-        matInput
-        [matDatepicker]="picker"
-        ngModel
-        id=""
-        name="date"
-        required
-        placeholder="تاریخ تولد"
-      />
-      <mat-datepicker-toggle
-        matIconSuffix
-        [for]="picker"
-      ></mat-datepicker-toggle>
-      <mat-datepicker #picker></mat-datepicker>
-    </mat-form-field>
-    <mat-checkbox ngModel name="condition" required color="primary"
-      >با شرایط و ضوابط موافقم</mat-checkbox
-    >
+      <div class="auth-visual-copy">
+        <p class="auth-visual-kicker">شروعی که برای خودته</p>
+        <h1>شروع تو،<br /><span>همین‌جاست.</span></h1>
+        <p class="auth-visual-description">
+          یک حساب بساز، برنامه‌ات را دنبال کن و پیشرفتت را ببین.
+        </p>
+      </div>
 
-    <button *ngIf="!isLoading" type="submit" mat-raised-button color="primary" [disabled]="singUpForm.invalid">
-      ثبت
-    </button>
-    <mat-spinner *ngIf="isLoading"></mat-spinner>
-  </form>
+      <div class="auth-orbit-card" aria-hidden="true">
+        <span class="auth-orbit">
+          <mat-icon>bolt</mat-icon>
+        </span>
+        <span class="auth-orbit-copy">
+          <span>از همین امروز</span>
+          <strong>فقط یک قدم با شروع فاصله داری.</strong>
+        </span>
+        <mat-icon class="auth-orbit-arrow">north_east</mat-icon>
+      </div>
+
+      <div class="auth-visual-footer">
+        <span class="auth-footer-dot"></span>
+        <span>مسیرت را با ریتم خودت ادامه بده</span>
+      </div>
+    </aside>
+
+    <main class="auth-content">
+      <div class="auth-content-inner">
+        <div class="auth-heading">
+          <p class="auth-eyebrow">شروع مسیر</p>
+          <h2 id="signup-title">حساب تازه بساز</h2>
+          <p>چند قدم کوتاه تا شروع برنامه‌ی تمرینی‌ات.</p>
+        </div>
+
+        <form
+          class="auth-form"
+          #singUpForm="ngForm"
+          (ngSubmit)="onSubmit(singUpForm)"
+          aria-labelledby="signup-title"
+        >
+          <mat-form-field appearance="outline">
+            <mat-label>ایمیل</mat-label>
+            <mat-icon matPrefix aria-hidden="true">mail_outline</mat-icon>
+            <input
+              type="email"
+              matInput
+              id=""
+              name="email"
+              autocomplete="email"
+              dir="ltr"
+              required
+              email
+              #email="ngModel"
+              ngModel
+            />
+            <mat-error
+              *ngIf="
+                (email.dirty || email.touched) &&
+                email.hasError('email') &&
+                !email.hasError('required')
+              "
+            >
+              لطفا یک ایمیل معتبر وارد کنید.
+            </mat-error>
+            <mat-error *ngIf="email.hasError('required')">
+              ایمیل الزامی است نباید خالی باشد.
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field
+            appearance="outline"
+            hintLabel="رمز عبور حداقل باید شش کاراکتر داشته باشد."
+          >
+            <mat-label>رمز عبور</mat-label>
+            <mat-icon matPrefix aria-hidden="true">lock_outline</mat-icon>
+            <input
+              type="password"
+              #password="ngModel"
+              matInput
+              id=""
+              name="password"
+              autocomplete="new-password"
+              dir="ltr"
+              required
+              minlength="6"
+              ngModel
+            />
+            <mat-hint align="end">
+              <span dir="ltr">{{ password.value?.length || 0 }} / 6</span>
+            </mat-hint>
+            <mat-error *ngIf="password.dirty || password.touched">
+              رمز عبور حداقل باید شش کاراکتر داشته باشد.
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>تاریخ تولد</mat-label>
+            <input
+              matInput
+              [matDatepicker]="picker"
+              id=""
+              name="date"
+              required
+              placeholder="انتخاب تاریخ"
+              ngModel
+            />
+            <mat-datepicker-toggle
+              matIconSuffix
+              [for]="picker"
+              aria-label="انتخاب تاریخ تولد"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+
+          <mat-checkbox
+            class="auth-terms"
+            ngModel
+            name="condition"
+            required
+            color="primary"
+          >
+            شرایط و ضوابط را می‌پذیرم
+          </mat-checkbox>
+
+          <button
+            *ngIf="!isLoading"
+            class="auth-submit"
+            type="submit"
+            mat-raised-button
+            color="primary"
+            [disabled]="singUpForm.invalid"
+          >
+            ثبت‌نام
+            <mat-icon aria-hidden="true">arrow_back</mat-icon>
+          </button>
+          <mat-spinner
+            *ngIf="isLoading"
+            class="auth-spinner"
+            diameter="28"
+          ></mat-spinner>
+        </form>
+
+        <p class="auth-switch">
+          قبلا ثبت‌نام کردی؟
+          <a routerLink="/login">وارد شو</a>
+        </p>
+      </div>
+    </main>
+  </div>
 </section>

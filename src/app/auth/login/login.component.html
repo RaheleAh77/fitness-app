@@ -1,52 +1,130 @@
-<section>
-  <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)">
-    <mat-form-field>
-      <input
-        type="email"
-        matInput
-        placeholder="ایمیل"
-        name="email"
-        id=""
-        required
-        email
-        #email="ngModel"
-        ngModel
-      />
-      <mat-error
-        *ngIf="
-          (email.dirty || email.touched) &&
-          email.hasError('email') &&
-          !email.hasError('required')
-        "
-      >
-        لطفا یک ایمیل معتبر وارد کنید.
-      </mat-error>
+<section class="auth-page" dir="rtl">
+  <div class="auth-shell">
+    <aside class="auth-visual" aria-label="تمرین، با برنامه">
+      <div class="auth-brand">
+        <span class="auth-brand-mark" aria-hidden="true">
+          <mat-icon>fitness_center</mat-icon>
+        </span>
+        <span class="auth-brand-name">FITNESS</span>
+      </div>
 
-      <mat-error *ngIf="email.hasError('required')">
-        ایمیل الزامی است نباید خالی باشد.
-      </mat-error>
-    </mat-form-field>
-    <mat-form-field hintLabel="رمز عبور حداقل باید شش کاراکتر داشته باشد.">
-      <input
-        type="password"
-        #password="ngModel"
-        matInput
-        id=""
-        placeholder="رمز عبور"
-        name="password"
-        required
-        minlength="6"
-        ngModel
-      />
-      <mat-hint align="end">{{ password.value?.length }} / 6</mat-hint>
-      <mat-error *ngIf="password.dirty || password.touched">
-        رمز عبور حداقل باید شش کاراکتر داشته باشد.
-      </mat-error>
-    </mat-form-field>
+      <div class="auth-visual-copy">
+        <p class="auth-visual-kicker">هر جلسه، یک شروع تازه</p>
+        <h1>قوی‌تر شدن،<br /><span>از همین‌جا.</span></h1>
+        <p class="auth-visual-description">
+          به برنامه‌ات برگرد و قدم بعدی مسیرت را با انگیزه بردار.
+        </p>
+      </div>
 
-    <button *ngIf="!isLoading" type="submit" mat-raised-button color="primary" [disabled]="loginForm.invalid">
-      ورود
-    </button>
-    <mat-spinner *ngIf="isLoading"></mat-spinner>
-  </form>
+      <div class="auth-orbit-card" aria-hidden="true">
+        <span class="auth-orbit">
+          <mat-icon>bolt</mat-icon>
+        </span>
+        <span class="auth-orbit-copy">
+          <span>یادت باشه</span>
+          <strong>پیوستگی، از کمال مهم‌تره.</strong>
+        </span>
+        <mat-icon class="auth-orbit-arrow">north_east</mat-icon>
+      </div>
+
+      <div class="auth-visual-footer">
+        <span class="auth-footer-dot"></span>
+        <span>مسیرت را با ریتم خودت ادامه بده</span>
+      </div>
+    </aside>
+
+    <main class="auth-content">
+      <div class="auth-content-inner">
+        <div class="auth-heading">
+          <p class="auth-eyebrow">حساب کاربری</p>
+          <h2 id="login-title">خوش برگشتی</h2>
+          <p>برای ادامه مسیر، وارد حساب کاربری‌ات شو.</p>
+        </div>
+
+        <form
+          class="auth-form"
+          #loginForm="ngForm"
+          (ngSubmit)="onSubmit(loginForm)"
+          aria-labelledby="login-title"
+        >
+          <mat-form-field appearance="outline">
+            <mat-label>ایمیل</mat-label>
+            <mat-icon matPrefix aria-hidden="true">mail_outline</mat-icon>
+            <input
+              type="email"
+              matInput
+              name="email"
+              id=""
+              autocomplete="email"
+              dir="ltr"
+              required
+              email
+              #email="ngModel"
+              ngModel
+            />
+            <mat-error
+              *ngIf="
+                (email.dirty || email.touched) &&
+                email.hasError('email') &&
+                !email.hasError('required')
+              "
+            >
+              لطفا یک ایمیل معتبر وارد کنید.
+            </mat-error>
+            <mat-error *ngIf="email.hasError('required')">
+              ایمیل الزامی است نباید خالی باشد.
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field
+            appearance="outline"
+            hintLabel="رمز عبور حداقل باید شش کاراکتر داشته باشد."
+          >
+            <mat-label>رمز عبور</mat-label>
+            <mat-icon matPrefix aria-hidden="true">lock_outline</mat-icon>
+            <input
+              type="password"
+              #password="ngModel"
+              matInput
+              id=""
+              name="password"
+              autocomplete="current-password"
+              dir="ltr"
+              required
+              minlength="6"
+              ngModel
+            />
+            <mat-hint align="end">
+              <span dir="ltr">{{ password.value?.length || 0 }} / 6</span>
+            </mat-hint>
+            <mat-error *ngIf="password.dirty || password.touched">
+              رمز عبور حداقل باید شش کاراکتر داشته باشد.
+            </mat-error>
+          </mat-form-field>
+
+          <button
+            *ngIf="!isLoading"
+            class="auth-submit"
+            type="submit"
+            mat-raised-button
+            color="primary"
+            [disabled]="loginForm.invalid"
+          >
+            ورود به حساب
+            <mat-icon aria-hidden="true">arrow_back</mat-icon>
+          </button>
+          <mat-spinner
+            *ngIf="isLoading"
+            class="auth-spinner"
+            diameter="28"
+          ></mat-spinner>
+        </form>
+
+        <p class="auth-switch">
+          هنوز حساب کاربری نداری؟
+          <a routerLink="/signup">ثبت‌نام کن</a>
+        </p>
+      </div>
+    </main>
+  </div>
 </section>

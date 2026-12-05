@@ -49,6 +49,11 @@ mat-toolbar a:hover {
   background: var(--primary-light);
 }
 
+mat-toolbar a.active {
+  color: var(--primary) !important;
+  background: var(--primary-light) !important;
+}
+
 mat-icon {
   color: var(--text-secondary);
 }
