@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { AuthService } from 'src/app/auth/auth.service';
 import { Subscription } from 'rxjs';
+import { ThemeService } from 'src/app/shared/theme.service';
 
 @Component({
   selector: 'app-header',
@@ -15,15 +16,26 @@ import { Subscription } from 'rxjs';
 })
 export class HeaderComponent implements OnInit, OnDestroy {
   @Output() sidenavToggle = new EventEmitter<void>();
-  isAuth!: boolean;
-  subscription!: Subscription;
+  isAuth = false;
+  isDarkMode = false;
+  private readonly subscription = new Subscription();
 
-  constructor(private readonly authService: AuthService) {}
+  constructor(
+    private readonly authService: AuthService,
+    private readonly themeService: ThemeService
+  ) {}
 
   ngOnInit() {
-    this.subscription = this.authService.authChange.subscribe((authStatus) => {
-      this.isAuth = authStatus;
-    });
+    this.subscription.add(
+      this.authService.authChange.subscribe((authStatus) => {
+        this.isAuth = authStatus;
+      })
+    );
+    this.subscription.add(
+      this.themeService.theme$.subscribe((theme) => {
+        this.isDarkMode = theme === 'dark';
+      })
+    );
   }
 
   ngOnDestroy() {
@@ -31,6 +43,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
   onToggleSidenav() {
     this.sidenavToggle.emit();
+  }
+
+  toggleTheme() {
+    this.themeService.toggleTheme();
   }
 
   logoutAccount() {

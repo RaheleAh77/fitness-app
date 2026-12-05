@@ -53,4 +53,17 @@
       ><mat-icon>logout</mat-icon></a
     >
   </nav>
+  <a
+    mat-icon-button
+    class="theme-toggle"
+    type="button"
+    [attr.aria-label]="
+      isDarkMode ? 'فعال‌کردن حالت روشن' : 'فعال‌کردن حالت تاریک'
+    "
+    [attr.aria-pressed]="isDarkMode"
+    (click)="toggleTheme()"
+    disableRipple
+  >
+    <mat-icon>{{ isDarkMode ? "light_mode" : "dark_mode" }}</mat-icon>
+  </a>
 </mat-toolbar>

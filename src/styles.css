@@ -1,5 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
 :root {
+  color-scheme: light;
   --font-family: "Vazirmatn", sans-serif !important;
   --purple-50: #f5f0ff;
   --purple-100: #e9d8fd;
@@ -29,6 +30,24 @@
   --warning: #f59e0b;
   --error: #ef4444;
 }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #7c3aed;
+  --primary-hover: #9353fa;
+  --primary-light: #3b2e49;
+  --primary-dark: #5b21b6;
+  --accent: #b794f4;
+  --accent-hover: #d6bcfa;
+  --background: #17131c;
+  --surface: #241e2a;
+  --text-primary: #f5eefb;
+  --text-secondary: #d7c9e5;
+  --text-muted: #b9a7c8;
+  --border: #493c53;
+  --border-focus: #b794f4;
+}
+
 html,
 body {
   height: 100%;
@@ -56,6 +75,14 @@ body {
   font-family: var(--font-family);
 }
 
+.mat-typography h1,
+.mat-typography h2,
+.mat-typography h3,
+.mat-typography p,
+mat-sidenav-content {
+  color: var(--text-primary);
+}
+
 [class^="mat-"]:not([class*="mat-icon"]),
 [class^="mdc-"],
 [class*=" mat-"]:not([class*="mat-icon"]),
@@ -79,6 +106,14 @@ mat-paginator .mat-mdc-paginator-container {
   background-color: #f3f1eb;
   background-image: radial-gradient(rgba(49, 37, 55, 0.1) 0.7px, transparent 0.7px);
   background-size: 16px 16px;
+}
+
+:root[data-theme="dark"] .auth-page {
+  --auth-ink: var(--text-primary);
+  --auth-muted: var(--text-muted);
+  --auth-paper: var(--surface);
+  background-color: var(--background);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 0.7px, transparent 0.7px);
 }
 
 .auth-shell {
@@ -335,12 +370,12 @@ mat-paginator .mat-mdc-paginator-container {
 
 .auth-page .mat-mdc-text-field-wrapper {
   border-radius: 13px;
-  background: #fff;
+  background: var(--surface);
 }
 
 .auth-page .mat-mdc-form-field .mat-mdc-floating-label,
 .auth-page .mat-mdc-form-field .mat-mdc-form-field-icon-prefix {
-  color: #817987;
+  color: var(--text-muted);
 }
 
 .auth-page .mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
@@ -359,6 +394,123 @@ mat-paginator .mat-mdc-paginator-container {
 
 .auth-page .mat-mdc-form-field-error {
   color: var(--error);
+}
+
+:root[data-theme="dark"] .auth-page .mat-mdc-input-element {
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .mat-mdc-form-field .mat-mdc-floating-label,
+:root[data-theme="dark"] .mat-mdc-form-field .mat-mdc-form-field-hint {
+  color: var(--text-muted);
+}
+
+:root[data-theme="dark"] .mat-mdc-form-field .mdc-notched-outline__leading,
+:root[data-theme="dark"] .mat-mdc-form-field .mdc-notched-outline__notch,
+:root[data-theme="dark"] .mat-mdc-form-field .mdc-notched-outline__trailing {
+  border-color: var(--border) !important;
+}
+
+:root[data-theme="dark"] .mat-mdc-form-field .mdc-notched-outline__notch {
+  border-top-color: transparent !important;
+}
+
+:root[data-theme="dark"] .mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+:root[data-theme="dark"] .mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+:root[data-theme="dark"] .mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
+  border-color: var(--border-focus) !important;
+}
+
+:root[data-theme="dark"] .mat-mdc-checkbox label {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="dark"] .mat-mdc-checkbox .mdc-checkbox__background {
+  border-color: var(--text-muted) !important;
+}
+
+:root[data-theme="dark"] .mat-mdc-checkbox.mat-mdc-checkbox-checked .mdc-checkbox__background {
+  border-color: var(--primary) !important;
+  background-color: var(--primary) !important;
+}
+
+:root[data-theme="dark"] .mat-datepicker-toggle .mat-mdc-icon-button {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] .auth-switch a,
+:root[data-theme="dark"] mat-toolbar a.active {
+  color: var(--accent) !important;
+}
+
+:root[data-theme="dark"] .mat-datepicker-content,
+:root[data-theme="dark"] .mat-mdc-dialog-surface {
+  color: var(--text-primary);
+  background: var(--surface);
+}
+
+:root[data-theme="dark"] .mat-calendar-body-cell-content,
+:root[data-theme="dark"] .mat-calendar-table-header,
+:root[data-theme="dark"] .mat-calendar-body-label {
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .mat-calendar-body-selected {
+  color: #fff;
+  background: var(--primary);
+}
+
+/* Material surfaces that are rendered outside individual page components. */
+:root[data-theme="dark"] .mat-mdc-tab-header,
+:root[data-theme="dark"] .mat-mdc-tab-body-wrapper,
+:root[data-theme="dark"] .mat-mdc-select-panel,
+:root[data-theme="dark"] .mat-mdc-autocomplete-panel,
+:root[data-theme="dark"] .mat-mdc-menu-panel,
+:root[data-theme="dark"] .mat-mdc-paginator,
+:root[data-theme="dark"] .mat-mdc-snack-bar-container,
+:root[data-theme="dark"] .mat-bottom-sheet-container {
+  color: var(--text-primary);
+  background: var(--surface);
+}
+
+:root[data-theme="dark"] .mat-mdc-tab-header {
+  border-bottom-color: var(--border);
+}
+
+:root[data-theme="dark"] .mat-mdc-tab .mdc-tab__text-label,
+:root[data-theme="dark"] .mat-mdc-paginator,
+:root[data-theme="dark"] .mat-mdc-paginator .mat-mdc-select-value,
+:root[data-theme="dark"] .mat-mdc-paginator .mat-mdc-icon-button,
+:root[data-theme="dark"] .mat-mdc-select-arrow,
+:root[data-theme="dark"] .mat-mdc-option .mdc-list-item__primary-text,
+:root[data-theme="dark"] .mat-mdc-menu-item .mat-mdc-menu-item-text,
+:root[data-theme="dark"] .mat-mdc-snack-bar-label {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme="dark"] .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label,
+:root[data-theme="dark"] .mat-mdc-option.mdc-list-item--selected .mdc-list-item__primary-text,
+:root[data-theme="dark"] .mat-mdc-menu-item:hover .mat-mdc-menu-item-text {
+  color: var(--accent) !important;
+}
+
+:root[data-theme="dark"] .mat-mdc-tab .mdc-tab-indicator__content--underline {
+  border-color: var(--accent);
+}
+
+:root[data-theme="dark"] .mat-mdc-option:hover:not(.mdc-list-item--disabled),
+:root[data-theme="dark"] .mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled),
+:root[data-theme="dark"] .mat-mdc-menu-item:hover:not([disabled]) {
+  background: var(--primary-light);
+}
+
+:root[data-theme="dark"] .mat-sort-header-arrow,
+:root[data-theme="dark"] .mat-sort-header-sorted .mat-sort-header-content {
+  color: var(--primary) !important;
+}
+
+:root[data-theme="dark"] .mat-mdc-progress-spinner {
+  --mdc-circular-progress-active-indicator-color: var(--primary);
 }
 
 .auth-terms {
