@@ -78,7 +78,6 @@ mat-toolbar a[mat-icon-button]:hover {
   color: var(--primary) !important;
 }
 
-/* Remove default Material ripple grey circle - comprehensive */
 ::ng-deep mat-toolbar .mat-mdc-icon-button .mat-mdc-button-ripple,
 ::ng-deep mat-toolbar .mat-mdc-icon-button .mdc-button__ripple,
 ::ng-deep mat-toolbar .mat-mdc-icon-button .mat-ripple,
@@ -91,7 +90,6 @@ mat-toolbar a[mat-icon-button]:hover {
   visibility: hidden !important;
 }
 
-/* Disable ripple animation completely */
 ::ng-deep mat-toolbar .mat-mdc-icon-button {
   --mdc-ripple-fg-size: 0 !important;
   --mdc-ripple-fg-scale: 0 !important;
@@ -99,7 +97,6 @@ mat-toolbar a[mat-icon-button]:hover {
   --mdc-ripple-fg-translate-start: 0 !important;
 }
 
-/* Override focus/hover states for icon buttons */
 ::ng-deep mat-toolbar .mat-mdc-icon-button:not([disabled]):hover {
   background-color: var(--primary-light) !important;
 }
@@ -108,7 +105,6 @@ mat-toolbar a[mat-icon-button]:hover {
   background-color: var(--primary-light) !important;
 }
 
-/* Also target the ripple container directly */
 ::ng-deep mat-toolbar .mat-mdc-icon-button::after,
 ::ng-deep mat-toolbar .mat-mdc-icon-button::before {
   content: none !important;

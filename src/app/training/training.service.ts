@@ -12,9 +12,9 @@ export class TrainingService {
   private availableExercises: Exercise[] = [];
   finishedExChanged = new Subject<Exercise[]>();
 
-  constructor(private db: AngularFirestore) {}
+  constructor(private readonly db: AngularFirestore) {}
 
-  private exercises: Exercise[] = [];
+  private readonly exercises: Exercise[] = [];
 
   private runningExercise!: Exercise | null;
 
@@ -85,6 +85,6 @@ export class TrainingService {
   }
 
   private addDataToDatabase(exercise: Exercise) {
-    this.db.collection('finishedExercises').add(exercise);
+    void this.db.collection('finishedExercises').add(exercise);
   }
 }

@@ -18,7 +18,7 @@ export class PermissionService {
     if (this.authService.isAuth()) {
       return true;
     } else {
-      this.router.navigate(['/login']);
+      void this.router.navigate(['/login']);
       return false;
     }
   }

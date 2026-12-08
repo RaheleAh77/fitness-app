@@ -1,23 +1,52 @@
-<div class="list">
-  <section>
-    <h1>فعالیت</h1>
-    <p>
-      هیچی مهم‌تر از سلامتی نیست و ورزش شاه کلید طول عمر زیاد و به زندگی سالمه
-      پس تا میتونید فعالیت کنید و به ورزش ادامه بدید
-    </p>
+<main class="home-page" dir="rtl">
+  <section class="hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> وقتشه برای خودت وقت بذاری</p>
+      <h1 id="home-title">قوی‌تر شو،<br /><span>قدم‌به‌قدم.</span></h1>
+      <p class="hero-description">
+        برای شروع لازم نیست همه‌چیز رو بدونی. یک تمرین انتخاب کن، انجامش بده و
+        مسیرت رو جلسه‌به‌جلسه ادامه بده.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" routerLink="/signup">
+          شروع تمرین
+          <mat-icon aria-hidden="true">arrow_back</mat-icon>
+        </a>
+        <a class="button button-secondary" routerLink="/login">ورود به حساب</a>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-ring"><mat-icon>fitness_center</mat-icon></div>
+    </div>
   </section>
-  <section>
-    <h1>اشتراک‌گذاری</h1>
-    <p>
-      میتونید تمرین کنید و نتیجه و پیشرفت خودتون رو با دوستانتون به اشتراک بذارید تا
-      اونها هم تشویق بشن با شما ورزش رو شروع کنن
-    </p>
+
+  <section class="journey" aria-labelledby="journey-title">
+    <div class="section-heading">
+      <p class="eyebrow"><span></span> ساده، کاربردی، برای تو</p>
+      <h2 id="journey-title">هر جلسه، یک قدم جلوتر</h2>
+      <p>همه‌چیز برای این‌که راحت شروع کنی و مسیرت رو ادامه بدی.</p>
+    </div>
+    <div class="journey-grid">
+      <article class="journey-card">
+        <span class="journey-icon"><mat-icon aria-hidden="true">explore</mat-icon></span>
+        <span class="journey-number">۰۱</span>
+        <h3>تمرینت رو انتخاب کن</h3>
+        <p>حرکت‌های موجود رو ببین و جلسه‌ای متناسب با حال و توان امروزت شروع کن.</p>
+      </article>
+      <article class="journey-card">
+        <span class="journey-icon"><mat-icon aria-hidden="true">play_circle</mat-icon></span>
+        <span class="journey-number">۰۲</span>
+        <h3>با تمرکز ادامه بده</h3>
+        <p>حین تمرین روی حرکتت تمرکز کن؛ لازم نیست همه‌چیز رو از روز اول بلد باشی.</p>
+      </article>
+      <article class="journey-card">
+        <span class="journey-icon"><mat-icon aria-hidden="true">history</mat-icon></span>
+        <span class="journey-number">۰۳</span>
+        <h3>مسیرت رو مرور کن</h3>
+        <p>جلسه‌های قبلیت رو ببین و به خودت یادآوری کن که تا کجا اومدی.</p>
+      </article>
+    </div>
   </section>
-  <section>
-    <h1>چالش</h1>
-    <p>
-      توی برنامه ما انواع و اقسام تمرینات مختلف با شدتهای مختلف وجود داره که هر
-      روز با توجه به تواناییتون میتونید از اونها استفاده کنید
-    </p>
-  </section>
-</div>
+
+</main>

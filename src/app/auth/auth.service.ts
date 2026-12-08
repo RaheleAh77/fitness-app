@@ -30,7 +30,7 @@ export class AuthService {
       })
       .catch((error) => {
         this.uiService.loadingState.next(false);
-        this.snackbar.open(error.message, '', {
+        this.snackbar.open(this.getPersianErrorMessage(error, 'register'), '', {
           duration: 3000,
         });
         this.failfullAuth();
@@ -47,17 +47,17 @@ export class AuthService {
       })
       .catch((error) => {
         this.uiService.loadingState.next(false);
-        this.snackbar.open(error.message, '', {
+        this.snackbar.open(this.getPersianErrorMessage(error, 'login'), '', {
           duration: 3000,
         });
       });
   }
 
   logout() {
-    this.fireAuth.signOut();
+    void this.fireAuth.signOut();
     this.isAuthenticated = false;
     this.authChange.next(false);
-    this.router.navigate(['/login']);
+    void this.router.navigate(['/login']);
   }
 
   isAuth() {
@@ -67,12 +67,50 @@ export class AuthService {
   private successfulAuth() {
     this.isAuthenticated = true;
     this.authChange.next(true);
-    this.router.navigate(['/training']);
+    void this.router.navigate(['/training']);
   }
 
   private failfullAuth() {
     this.isAuthenticated = false;
     this.authChange.next(false);
-    this.router.navigate(['/signup']);
+    void this.router.navigate(['/signup']);
+  }
+
+  private getPersianErrorMessage(
+    error: { code?: string; message?: string },
+    action: 'login' | 'register'
+  ): string {
+    const messages: Record<string, string> = {
+      'auth/email-already-in-use': 'این ایمیل قبلاً ثبت‌نام کرده است؛ می‌توانی وارد شوی.',
+      'auth/email-already-exists': 'این ایمیل قبلاً ثبت‌نام کرده است؛ می‌توانی وارد شوی.',
+      'auth/invalid-email': 'قالب ایمیل وارد شده معتبر نیست.',
+      'auth/user-not-found': 'کاربری با این ایمیل ثبت‌نام نکرده است.',
+      'auth/wrong-password': 'رمز عبور اشتباه است.',
+      'auth/invalid-password': 'رمز عبور اشتباه است.',
+      'auth/invalid-credential': 'ایمیل یا رمز عبور اشتباه است.',
+      'auth/invalid-login-credentials': 'ایمیل یا رمز عبور اشتباه است.',
+      'auth/weak-password': 'رمز عبور ضعیف است؛ حداقل شش کاراکتر وارد کن.',
+      'auth/missing-password': 'رمز عبور را وارد کن.',
+      'auth/missing-email': 'ایمیل را وارد کن.',
+      'auth/too-many-requests': 'تلاش‌های بیش از حد؛ کمی بعد دوباره امتحان کن.',
+      'auth/network-request-failed': 'خطای شبکه؛ اتصال اینترنت خود را بررسی کن.',
+      'auth/user-disabled': 'این حساب کاربری غیرفعال شده است.',
+      'auth/operation-not-allowed': 'ورود با ایمیل و رمز عبور در حال حاضر فعال نیست.',
+      'auth/admin-restricted-operation': 'این عملیات در حال حاضر مجاز نیست.',
+      'auth/account-exists-with-different-credential': 'حسابی با این اطلاعات و روش ورود دیگری وجود دارد.',
+      'auth/credential-already-in-use': 'این اطلاعات ورود قبلاً به حساب دیگری متصل شده است.',
+      'auth/requires-recent-login': 'برای این کار باید دوباره وارد حساب کاربری شوی.',
+      'auth/internal-error': 'خطای داخلی رخ داد؛ دوباره تلاش کن.',
+      'auth/quota-exceeded': 'سهمیه سرویس تمام شده است؛ کمی بعد دوباره تلاش کن.',
+      'auth/timeout': 'زمان درخواست تمام شد؛ دوباره تلاش کن.',
+    };
+    const rawCode = error?.code ?? '';
+    const code = rawCode.startsWith('auth/') ? rawCode : `auth/${rawCode}`;
+    if (rawCode && messages[code]) {
+      return messages[code];
+    }
+    return action === 'login'
+      ? 'ورود ناموفق بود؛ ایمیل و رمز عبور را بررسی کن.'
+      : 'ثبت‌نام ناموفق بود؛ دوباره تلاش کن.';
   }
 }

@@ -13,7 +13,7 @@ mat-nav-list a {
   border-radius: 8px;
   margin: 0.25rem 1rem;
   padding: 0.75rem 1rem !important;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 mat-nav-list a:hover {

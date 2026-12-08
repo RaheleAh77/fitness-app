@@ -7,12 +7,12 @@ import { TrainingComponent } from './training/training.component';
 import {AuthGuard,PermissionService} from './auth/auth.guard';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'home', pathMatch: 'full' }, // Default route
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
   { path: 'signup', component: SignupComponent },
   { path: 'login', component: LoginComponent },
   { path: 'training', component: TrainingComponent, canActivate: [AuthGuard] },
-  { path: '**', component: HomeComponent }, // Wildcard route
+  { path: '**', component: HomeComponent },
 ];
 
 @NgModule({

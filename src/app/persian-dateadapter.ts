@@ -84,11 +84,11 @@ export class MaterialPersianDateAdapter extends DateAdapter<jalaliMoment.Moment>
   createDate(year: number, month: number, date: number): jalaliMoment.Moment {
     if (month < 0 || month > 11) {
       throw new Error(
-        `Invalid month index "${month}". Month index has to be between 0 and 11.`
+        `شماره ماه "${month}" نامعتبر است. شماره ماه باید بین ۰ و ۱۱ باشد.`
       );
     }
     if (date < 1) {
-      throw new Error(`Invalid date "${date}". Date has to be greater than 0.`);
+      throw new Error(`تاریخ "${date}" نامعتبر است. روز باید بزرگ‌تر از ۰ باشد.`);
     }
     const result = jalaliMoment()
       .jYear(year).jMonth(month).jDate(date)
@@ -96,10 +96,10 @@ export class MaterialPersianDateAdapter extends DateAdapter<jalaliMoment.Moment>
       .locale("fa");
 
     if (this.getMonth(result) !== month) {
-      throw new Error(`Invalid date ${date} for month with index ${month}.`);
+      throw new Error(`تاریخ ${date} برای ماه با شماره ${month} نامعتبر است.`);
     }
     if (!result.isValid()) {
-      throw new Error(`Invalid date "${date}" for month with index "${month}".`);
+      throw new Error(`تاریخ "${date}" برای ماه با شماره "${month}" نامعتبر است.`);
     }
     return result;
   }
@@ -118,7 +118,7 @@ export class MaterialPersianDateAdapter extends DateAdapter<jalaliMoment.Moment>
   format(date: jalaliMoment.Moment, displayFormat: string): string {
     date = this.clone(date);
     if (!this.isValid(date)) {
-      throw new Error("JalaliMomentDateAdapter: Cannot format invalid date.");
+      throw new Error("تاریخ‌ساز جلالی: امکان قالب‌بندی تاریخ نامعتبر وجود ندارد.");
     }
     return date.format(displayFormat);
   }
