@@ -6,8 +6,8 @@ import {
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { NgForm } from '@angular/forms';
 import { Subscription } from 'rxjs';
-import { Exercise } from '../training/exercise.model';
-import { TrainingService } from '../training/training.service';
+import { Exercise } from '../models/exercise.model';
+import { TrainingService } from '../services/training.service';
 
 @Component({
   selector: 'app-new-training',

@@ -1,5 +1,5 @@
 import { Subject, map } from 'rxjs';
-import { Exercise } from './exercise.model';
+import { Exercise } from '../models/exercise.model';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { Injectable } from '@angular/core';
 

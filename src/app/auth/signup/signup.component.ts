@@ -5,8 +5,8 @@ import {
   OnInit,
 } from '@angular/core';
 import { NgForm } from '@angular/forms';
-import { AuthService } from '../auth.service';
-import { UIService } from 'src/app/shared/ui.service';
+import { AuthService } from '../services/auth.service';
+import { UIService } from 'src/app/shared/services/ui.service';
 import { Subscription } from 'rxjs';
 
 @Component({

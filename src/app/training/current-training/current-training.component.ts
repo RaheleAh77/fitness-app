@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ThemePalette } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
-import { TrainingService } from '../training/training.service';
+import { TrainingService } from '../services/training.service';
 import { StopTrainingModalComponent } from './stop-training-modal/stop-training-modal.component';
 
 @Component({

@@ -4,13 +4,13 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { MaterialModule } from './material.module';
+import { MaterialModule } from './shared/material.module';
 import { LoginComponent } from './auth/login/login.component';
 import { SignupComponent } from './auth/signup/signup.component';
 import { TrainingComponent } from './training/training.component';
-import { NewTrainingComponent } from './new-training/new-training.component';
-import { CurrentTrainingComponent } from './current-training/current-training.component';
-import { PastTrainingComponent } from './past-training/past-training.component';
+import { NewTrainingComponent } from './training/new-training/new-training.component';
+import { CurrentTrainingComponent } from './training/current-training/current-training.component';
+import { PastTrainingComponent } from './training/past-training/past-training.component';
 import { HomeComponent } from './home/home.component';
 import {
   DateAdapter,
@@ -20,21 +20,21 @@ import {
 import {
   MaterialPersianDateAdapter,
   PERSIAN_DATE_FORMATS,
-} from './persian-dateadapter';
+} from './shared/adapters/persian-date-adapter';
 import { HeaderComponent } from './navigation/header/header.component';
 import { SidenavListComponent } from './navigation/sidenav-list/sidenav-list.component';
-import { StopTrainingModalComponent } from './current-training/stop-training-modal/stop-training-modal.component';
-import { AuthService } from './auth/auth.service';
+import { StopTrainingModalComponent } from './training/current-training/stop-training-modal/stop-training-modal.component';
+import { AuthService } from './auth/services/auth.service';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { TrainingService } from './training/training.service';
-import { TranslationPipe } from './translation.pipe';
-import { PersianDatePipe } from './persian-date.pipe';
+import { TrainingService } from './training/services/training.service';
+import { TranslationPipe } from './shared/pipes/translation.pipe';
+import { PersianDatePipe } from './shared/pipes/persian-date.pipe';
 import { MatPaginatorIntl } from '@angular/material/paginator';
-import {PersianPaginatorIntl}from './pagination.translate';
+import {PersianPaginatorIntl}from './shared/adapters/persian-paginator-intl';
 import {AngularFireModule} from '@angular/fire/compat';
 import { environment } from 'src/environments/environment';import 'firebase/compat/firestore';
 import { AngularFireAuthModule } from '@angular/fire/compat/auth';
-import { UIService } from './shared/ui.service';
+import { UIService } from './shared/services/ui.service';
 
 @NgModule({
   declarations: [

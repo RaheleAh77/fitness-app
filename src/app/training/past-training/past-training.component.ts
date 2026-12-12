@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TrainingService } from '../training/training.service';
+import { TrainingService } from '../services/training.service';
 import { MatTableDataSource } from '@angular/material/table';
-import { Exercise } from '../training/exercise.model';
+import { Exercise } from '../models/exercise.model';
 import { MatSort } from '@angular/material/sort';
 import { MatPaginator } from '@angular/material/paginator';
 import { Subscription } from 'rxjs';

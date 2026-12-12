@@ -1,11 +1,11 @@
-import { User } from './user.model';
-import { AuthData } from './auth.model';
+import { User } from '../models/user.model';
+import { AuthData } from '../models/auth.model';
 import { Subject } from 'rxjs';
 import { Router } from '@angular/router';
 import { Injectable } from '@angular/core';
 import { AngularFireAuth } from '@angular/fire/compat/auth';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { UIService } from '../shared/ui.service';
+import { UIService } from '../../shared/services/ui.service';
 
 @Injectable()
 export class AuthService {

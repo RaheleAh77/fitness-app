@@ -5,9 +5,9 @@ import {
   OnInit,
   Output,
 } from '@angular/core';
-import { AuthService } from 'src/app/auth/auth.service';
+import { AuthService } from 'src/app/auth/services/auth.service';
 import { Subscription } from 'rxjs';
-import { ThemeService } from 'src/app/shared/theme.service';
+import { ThemeService } from 'src/app/shared/services/theme.service';
 
 @Component({
   selector: 'app-header',

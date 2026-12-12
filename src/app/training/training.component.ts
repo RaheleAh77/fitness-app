@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { TrainingService } from './training.service';
+import { TrainingService } from './services/training.service';
 
 @Component({
   selector: 'app-training',
