@@ -6,6 +6,8 @@ import {
 } from '@angular/router';
 import { AuthService } from './auth.service';
 import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { map, take } from 'rxjs/operators';
 
 @Injectable()
 export class PermissionService {
@@ -14,13 +16,17 @@ export class PermissionService {
   canActivate(
     next: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
-  ): boolean {
-    if (this.authService.isAuth()) {
-      return true;
-    } else {
-      void this.router.navigate(['/login']);
-      return false;
-    }
+  ): Observable<boolean> {
+    return this.authService.authState$.pipe(
+      take(1),
+      map((user) => {
+        if (user) {
+          return true;
+        }
+        void this.router.navigate(['/login']);
+        return false;
+      })
+    );
   }
 }
 

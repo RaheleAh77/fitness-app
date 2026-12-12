@@ -21,9 +21,20 @@
 }
 
 mat-toolbar {
+  position: sticky;
+  z-index: 100;
+  top: 0;
+  height: 64px;
+  box-sizing: border-box;
   background: var(--surface) !important;
   border-bottom: 1px solid var(--border);
   box-shadow: 0 2px 8px rgba(109, 40, 217, 0.06);
+}
+
+@media (max-width: 599px) {
+  mat-toolbar {
+    height: 56px;
+  }
 }
 
 mat-toolbar button {

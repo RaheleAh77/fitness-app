@@ -1,16 +1,16 @@
-import { User } from '../models/user.model';
 import { AuthData } from '../models/auth.model';
-import { Subject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { Router } from '@angular/router';
 import { Injectable } from '@angular/core';
 import { AngularFireAuth } from '@angular/fire/compat/auth';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { UIService } from '../../shared/services/ui.service';
+import firebase from 'firebase/compat/app';
 
 @Injectable()
 export class AuthService {
-  authChange = new Subject<boolean>();
-  private readonly user!: User | null;
+  authChange = new BehaviorSubject<boolean>(false);
+  readonly authState$: Observable<firebase.User | null>;
   private isAuthenticated = false;
 
   constructor(
@@ -18,7 +18,13 @@ export class AuthService {
     private readonly fireAuth: AngularFireAuth,
     private readonly snackbar: MatSnackBar,
     private readonly uiService:UIService
-  ) {}
+  ) {
+    this.authState$ = this.fireAuth.authState;
+    this.authState$.subscribe((user) => {
+      this.isAuthenticated = !!user;
+      this.authChange.next(this.isAuthenticated);
+    });
+  }
 
   registerUser(authData: AuthData) {
     this.uiService.loadingState.next(true);

@@ -13,6 +13,12 @@ mat-sidenav {
 
 mat-sidenav-content {
   background: var(--background);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+mat-sidenav-content::-webkit-scrollbar {
+  display: none;
 }
 
 main {

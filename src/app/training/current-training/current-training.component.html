@@ -1,12 +1,39 @@
-<section>
-  <mat-progress-spinner
-    class="example-margin"
-    [color]="color"
-    [mode]="mode"
-    [value]="value"
-  >
-  </mat-progress-spinner>
-  <h1>Progress {{value}}%</h1>
-  <p>ادامه بده تو می‌تونی</p>
-  <button mat-raised-button color="primary" (click)="onStop()">توقف</button>
+<section class="current-training-page">
+  <div class="active-workout-card">
+    <header class="active-header">
+      <div class="live-mark">
+        <span></span>
+        در حال انجام
+      </div>
+      <p>تمرین فعال</p>
+    </header>
+
+    <div class="workout-orb">
+      <div class="orb-rings" aria-hidden="true"></div>
+      <mat-progress-spinner
+        class="workout-progress"
+        [color]="color"
+        [mode]="mode"
+        [value]="value"
+        diameter="238"
+        strokeWidth="8"
+      >
+      </mat-progress-spinner>
+      <div class="progress-copy">
+        <strong>{{ value }}</strong>
+        <span>درصد پیشرفت</span>
+      </div>
+    </div>
+
+    <div class="active-copy">
+      <p>تمرین انتخاب‌شده</p>
+      <h1>{{ runningExercise.name }}</h1>
+      <span>ادامه بده؛ فقط همین قدم باقی مانده.</span>
+    </div>
+
+    <button mat-raised-button class="stop-button" type="button" (click)="onStop()">
+      <mat-icon>stop</mat-icon>
+      توقف تمرین
+    </button>
+  </div>
 </section>

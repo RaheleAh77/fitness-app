@@ -18,6 +18,10 @@ export class CurrentTrainingComponent implements OnInit {
 
   constructor(public dialog: MatDialog, private readonly trainingService: TrainingService) {}
 
+  get runningExercise() {
+    return this.trainingService.getRunnigExercise();
+  }
+
   ngOnInit(): void {
     this.startOrResumeTraining();
   }

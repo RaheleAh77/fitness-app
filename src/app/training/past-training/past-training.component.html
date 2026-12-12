@@ -1,85 +1,130 @@
-<mat-form-field>
-  <mat-label>فیلتر</mat-label>
-  <input id="" matInput (keyup)="applyFilter($event)" placeholder="Ex. ium" #input />
-</mat-form-field>
+<section class="past-training-page">
+  <div class="history-shell">
+    <header class="history-heading">
+      <div>
+        <p>دفتر تمرین‌ها</p>
+        <h1>پیشرفت شما</h1>
+      </div>
+      <div class="history-total">
+        <mat-icon>auto_graph</mat-icon>
+        <div>
+          <strong>{{ dataSource.data.length }}</strong>
+          <span>جلسه ثبت‌شده</span>
+        </div>
+      </div>
+    </header>
 
-<table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>جستجو در تمرین‌ها</mat-label>
+      <mat-icon matSuffix aria-hidden="true">search</mat-icon>
+      <input
+        matInput
+        id=""
+        (keyup)="applyFilter($event)"
+        placeholder="نام تمرین یا وضعیت"
+        #input
+      />
+    </mat-form-field>
 
-  <ng-container matColumnDef="name">
-    <th
-      mat-header-cell
-      *matHeaderCellDef
-      mat-sort-header
-      sortActionDescription="Sort by name"
-    >
-      عنوان
-    </th>
-    <td mat-cell *matCellDef="let element">{{ element.name }}</td>
-  </ng-container>
+    <div class="table-wrap">
+      <div class="table-scroll">
+        <table mat-table [dataSource]="dataSource" matSort>
+          <ng-container matColumnDef="name">
+            <th
+              mat-header-cell
+              *matHeaderCellDef
+              mat-sort-header
+              sortActionDescription="Sort by name"
+            >
+              عنوان
+            </th>
+            <td mat-cell *matCellDef="let element">
+              <strong class="exercise-name">{{ element.name }}</strong>
+            </td>
+          </ng-container>
 
-  <ng-container matColumnDef="duration">
-    <th
-      mat-header-cell
-      *matHeaderCellDef
-      mat-sort-header
-      sortActionDescription="Sort by duration"
-    >
-      مدت
-    </th>
-    <td mat-cell *matCellDef="let element">{{ element.duration | number }}</td>
-  </ng-container>
+          <ng-container matColumnDef="duration">
+            <th
+              mat-header-cell
+              *matHeaderCellDef
+              mat-sort-header
+              sortActionDescription="Sort by duration"
+            >
+              مدت
+            </th>
+            <td mat-cell *matCellDef="let element">
+              <span class="table-value"
+                >{{ element.duration | number }} ثانیه</span
+              >
+            </td>
+          </ng-container>
 
-  <ng-container matColumnDef="calories">
-    <th
-      mat-header-cell
-      *matHeaderCellDef
-      mat-sort-header
-      sortActionDescription="Sort by calories"
-    >
-      کالری
-    </th>
-    <td mat-cell *matCellDef="let element">{{ element.calories | number }}</td>
-  </ng-container>
+          <ng-container matColumnDef="calories">
+            <th
+              mat-header-cell
+              *matHeaderCellDef
+              mat-sort-header
+              sortActionDescription="Sort by calories"
+            >
+              کالری
+            </th>
+            <td mat-cell *matCellDef="let element">
+              <span class="calorie-value"
+                >{{ element.calories | number }} کالری</span
+              >
+            </td>
+          </ng-container>
 
-  <ng-container matColumnDef="date">
-    <th
-      mat-header-cell
-      *matHeaderCellDef
-      mat-sort-header
-      sortActionDescription="Sort by date"
-    >
-      تاریخ
-    </th>
-    <td mat-cell *matCellDef="let element" style="padding-right: 0;">{{ element.date | persianDate }}</td>
-  </ng-container>
+          <ng-container matColumnDef="date">
+            <th
+              mat-header-cell
+              *matHeaderCellDef
+              mat-sort-header
+              sortActionDescription="Sort by date"
+            >
+              تاریخ
+            </th>
+            <td mat-cell *matCellDef="let element" style="padding-right: 0">
+              {{ element.date | persianDate }}
+            </td>
+          </ng-container>
 
-  <ng-container matColumnDef="state">
-    <th
-      mat-header-cell
-      *matHeaderCellDef
-      mat-sort-header
-      sortActionDescription="Sort by state"
-    >
-      وضعیت
-    </th>
-    <td mat-cell *matCellDef="let element">
-      {{ element.state | translation }}
-    </td>
-  </ng-container>
+          <ng-container matColumnDef="state">
+            <th
+              mat-header-cell
+              *matHeaderCellDef
+              mat-sort-header
+              sortActionDescription="Sort by state"
+            >
+              وضعیت
+            </th>
+            <td mat-cell *matCellDef="let element">
+              <span
+                class="state-badge"
+                [class.canceled]="element.state === 'canceled'"
+              >
+                {{ element.state | translation }}
+              </span>
+            </td>
+          </ng-container>
 
-  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
 
-  <tr class="mat-row" *matNoDataRow>
-    <td class="mat-cell" colspan="5">
-      No data matching the filter "{{ input.value }}"
-    </td>
-  </tr>
-</table>
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell" colspan="5">
+              No data matching the filter "{{ input.value }}"
+            </td>
+          </tr>
+        </table>
+      </div>
 
-<mat-paginator
-  [pageSizeOptions]="[1, 5, 10, 20]"
-  showFirstLastButtons
-  aria-label="Select page"
->
-</mat-paginator>
+      <mat-paginator
+        [pageSizeOptions]="[1, 5, 10, 20]"
+        showFirstLastButtons
+        aria-label="انتخاب صفحه"
+      >
+      </mat-paginator>
+    </div>
+  </div>
+</section>

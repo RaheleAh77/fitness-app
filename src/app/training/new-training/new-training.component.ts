@@ -15,8 +15,9 @@ import { TrainingService } from '../services/training.service';
   styleUrls: ['./new-training.component.css'],
 })
 export class NewTrainingComponent implements OnInit, OnDestroy {
-  exercises!: Exercise[] | null;
+  exercises: Exercise[] | null = null;
   exercisesSubscription!: Subscription;
+  selectedExerciseId: string | null = null;
   constructor(
     private readonly trainingService: TrainingService,
     private readonly db: AngularFirestore
@@ -32,6 +33,10 @@ export class NewTrainingComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.exercisesSubscription.unsubscribe();
+  }
+
+  get selectedExercise(): Exercise | null {
+    return this.exercises?.find((exercise) => exercise.id === this.selectedExerciseId) ?? null;
   }
 
   onStartTraining(form: NgForm) {
