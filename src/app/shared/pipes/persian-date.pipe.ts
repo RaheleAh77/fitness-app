@@ -2,6 +2,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 import moment from 'jalali-moment';
 
 @Pipe({
+  standalone: false,
   name: 'persianDate',
 })
 export class PersianDatePipe implements PipeTransform {

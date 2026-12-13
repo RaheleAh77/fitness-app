@@ -5,6 +5,7 @@ import { UIService } from 'src/app/shared/services/ui.service';
 import { Subscription } from 'rxjs';
 
 @Component({
+  standalone: false,
   selector: 'app-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css'],

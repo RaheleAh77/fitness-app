@@ -6,6 +6,7 @@ import { TrainingService } from '../services/training.service';
 import { StopTrainingModalComponent } from './stop-training-modal/stop-training-modal.component';
 
 @Component({
+  standalone: false,
   selector: 'app-current-training',
   templateUrl: './current-training.component.html',
   styleUrls: ['./current-training.component.css'],

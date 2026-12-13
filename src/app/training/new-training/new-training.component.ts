@@ -10,6 +10,7 @@ import { Exercise } from '../models/exercise.model';
 import { TrainingService } from '../services/training.service';
 
 @Component({
+  standalone: false,
   selector: 'app-new-training',
   templateUrl: './new-training.component.html',
   styleUrls: ['./new-training.component.css'],

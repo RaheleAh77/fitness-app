@@ -10,6 +10,7 @@ import { UIService } from 'src/app/shared/services/ui.service';
 import { Subscription } from 'rxjs';
 
 @Component({
+  standalone: false,
   selector: 'app-signup',
   templateUrl: './signup.component.html',
   styleUrls: ['./signup.component.css'],
