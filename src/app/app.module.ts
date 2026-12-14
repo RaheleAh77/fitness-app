@@ -29,11 +29,13 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TrainingService } from './training/services/training.service';
 import { TranslationPipe } from './shared/pipes/translation.pipe';
 import { PersianDatePipe } from './shared/pipes/persian-date.pipe';
+import { TranslatePipe } from './shared/pipes/translate.pipe';
 import { MatPaginatorIntl } from '@angular/material/paginator';
 import {PersianPaginatorIntl}from './shared/adapters/persian-paginator-intl';
 import {AngularFireModule} from '@angular/fire/compat';
 import { environment } from 'src/environments/environment';import 'firebase/compat/firestore';
 import { AngularFireAuthModule } from '@angular/fire/compat/auth';
+import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { UIService } from './shared/services/ui.service';
 
 @NgModule({
@@ -51,6 +53,7 @@ import { UIService } from './shared/services/ui.service';
     StopTrainingModalComponent,
     TranslationPipe,
     PersianDatePipe,
+    TranslatePipe
   ],
   imports: [
     BrowserModule,
@@ -60,6 +63,7 @@ import { UIService } from './shared/services/ui.service';
     FormsModule,
     ReactiveFormsModule,
     AngularFireAuthModule,
+    AngularFirestoreModule,
     AngularFireModule.initializeApp(environment.firebase),
   ],
   providers: [

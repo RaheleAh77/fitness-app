@@ -1,46 +1,41 @@
-<section class="auth-page" dir="rtl">
+<section class="auth-page">
   <div class="auth-shell">
-    <aside class="auth-visual" aria-label="تمرین، با برنامه">
+    <aside class="auth-visual" [attr.aria-label]="'auth.brand' | translate">
       <div class="auth-brand">
-        <span class="auth-brand-mark" aria-hidden="true">
-          <mat-icon>fitness_center</mat-icon>
-        </span>
-        <span class="auth-brand-name">FITNESS</span>
+        <span class="auth-brand-mark" aria-hidden="true"
+          ><mat-icon>fitness_center</mat-icon></span
+        ><span class="auth-brand-name">FITNESS</span>
       </div>
-
       <div class="auth-visual-copy">
-        <p class="auth-visual-kicker">هر جلسه، یک شروع تازه</p>
-        <h1>قوی‌تر شدن،<br /><span>از همین‌جا.</span></h1>
+        <p class="auth-visual-kicker">{{ "auth.login.kicker" | translate }}</p>
+        <h1>
+          {{ "auth.login.visualTitle" | translate }}<br /><span>{{
+            "auth.login.visualAccent" | translate
+          }}</span>
+        </h1>
         <p class="auth-visual-description">
-          به برنامه‌ات برگرد و قدم بعدی مسیرت را با انگیزه بردار.
+          {{ "auth.login.visualDescription" | translate }}
         </p>
       </div>
-
       <div class="auth-orbit-card" aria-hidden="true">
-        <span class="auth-orbit">
-          <mat-icon>bolt</mat-icon>
-        </span>
-        <span class="auth-orbit-copy">
-          <span>یادت باشه</span>
-          <strong>پیوستگی، از کمال مهم‌تره.</strong>
-        </span>
-        <mat-icon class="auth-orbit-arrow">north_east</mat-icon>
+        <span class="auth-orbit"><mat-icon>bolt</mat-icon></span
+        ><span class="auth-orbit-copy"
+          ><span>{{ "auth.remember" | translate }}</span
+          ><strong>{{ "auth.consistency" | translate }}</strong></span
+        ><mat-icon class="auth-orbit-arrow">north_east</mat-icon>
       </div>
-
       <div class="auth-visual-footer">
-        <span class="auth-footer-dot"></span>
-        <span>مسیرت را با ریتم خودت ادامه بده</span>
+        <span class="auth-footer-dot"></span
+        ><span>{{ "auth.footer" | translate }}</span>
       </div>
     </aside>
-
     <main class="auth-content">
       <div class="auth-content-inner">
         <div class="auth-heading">
-          <p class="auth-eyebrow">حساب کاربری</p>
-          <h2 id="login-title">خوش برگشتی</h2>
-          <p>برای ادامه مسیر، وارد حساب کاربری‌ات شو.</p>
+          <p class="auth-eyebrow">{{ "auth.login.eyebrow" | translate }}</p>
+          <h2 id="login-title">{{ "auth.login.title" | translate }}</h2>
+          <p>{{ "auth.login.description" | translate }}</p>
         </div>
-
         <form
           class="auth-form"
           #loginForm="ngForm"
@@ -48,13 +43,13 @@
           aria-labelledby="login-title"
         >
           <mat-form-field appearance="outline">
-            <mat-label>ایمیل</mat-label>
-            <mat-icon matPrefix aria-hidden="true">mail_outline</mat-icon>
+            <mat-label>{{ "auth.email" | translate }}</mat-label
+            ><mat-icon matPrefix aria-hidden="true">mail_outline</mat-icon>
             <input
               type="email"
               matInput
+              id
               name="email"
-              id=""
               autocomplete="email"
               dir="ltr"
               required
@@ -68,20 +63,18 @@
                 email.hasError('email') &&
                 !email.hasError('required')
               "
+              >{{ "auth.emailInvalid" | translate }}</mat-error
             >
-              لطفا یک ایمیل معتبر وارد کنید.
-            </mat-error>
-            <mat-error *ngIf="email.hasError('required')">
-              ایمیل الزامی است نباید خالی باشد.
-            </mat-error>
+            <mat-error *ngIf="email.hasError('required')">{{
+              "auth.emailRequired" | translate
+            }}</mat-error>
           </mat-form-field>
-
           <mat-form-field
             appearance="outline"
-            hintLabel="رمز عبور حداقل باید شش کاراکتر داشته باشد."
+            [hintLabel]="'auth.passwordHint' | translate"
           >
-            <mat-label>رمز عبور</mat-label>
-            <mat-icon matPrefix aria-hidden="true">lock_outline</mat-icon>
+            <mat-label>{{ "auth.password" | translate }}</mat-label
+            ><mat-icon matPrefix aria-hidden="true">lock_outline</mat-icon>
             <input
               type="password"
               #password="ngModel"
@@ -94,14 +87,15 @@
               minlength="6"
               ngModel
             />
-            <mat-hint align="end">
-              <span dir="ltr">{{ password.value?.length || 0 }} / 6</span>
-            </mat-hint>
-            <mat-error *ngIf="password.dirty || password.touched">
-              رمز عبور حداقل باید شش کاراکتر داشته باشد.
-            </mat-error>
+            <mat-hint align="end"
+              ><span dir="ltr"
+                >{{ password.value?.length || 0 }} / 6</span
+              ></mat-hint
+            >
+            <mat-error *ngIf="password.dirty || password.touched">{{
+              "auth.passwordHint" | translate
+            }}</mat-error>
           </mat-form-field>
-
           <button
             *ngIf="!isLoading"
             class="auth-submit"
@@ -110,8 +104,8 @@
             color="primary"
             [disabled]="loginForm.invalid"
           >
-            ورود به حساب
-            <mat-icon aria-hidden="true">arrow_back</mat-icon>
+            {{ "auth.signIn" | translate
+            }}<mat-icon aria-hidden="true">arrow_back</mat-icon>
           </button>
           <mat-spinner
             *ngIf="isLoading"
@@ -119,10 +113,9 @@
             diameter="28"
           ></mat-spinner>
         </form>
-
         <p class="auth-switch">
-          هنوز حساب کاربری نداری؟
-          <a routerLink="/signup">ثبت‌نام کن</a>
+          {{ "auth.noAccount" | translate }}
+          <a routerLink="/signup">{{ "auth.createAccount" | translate }}</a>
         </p>
       </div>
     </main>

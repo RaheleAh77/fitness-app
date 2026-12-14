@@ -1,42 +1,80 @@
-import { Subject, map } from 'rxjs';
+import { BehaviorSubject, Subject, Subscription, timeout } from 'rxjs';
 import { Exercise } from '../models/exercise.model';
-import { AngularFirestore } from '@angular/fire/compat/firestore';
-import { Injectable } from '@angular/core';
+import {
+  AngularFirestore,
+  AngularFirestoreCollection,
+} from '@angular/fire/compat/firestore';
+import {
+  EnvironmentInjector,
+  Injectable,
+  NgZone,
+  runInInjectionContext,
+} from '@angular/core';
 
 @Injectable({
   providedIn: 'root',
 })
 export class TrainingService {
   exerciseChanged = new Subject<Exercise | null>();
-  exercisesChanged = new Subject<Exercise[] | null>();
+  // An empty catalog is a usable initial UI state. A plain Subject leaves
+  // late or failed Firestore requests as `null`, which blocks the page.
+  exercisesChanged = new BehaviorSubject<Exercise[]>([]);
   private availableExercises: Exercise[] = [];
   finishedExChanged = new Subject<Exercise[]>();
 
-  constructor(private readonly db: AngularFirestore) {}
+  constructor(
+    private readonly db: AngularFirestore,
+    private readonly injector: EnvironmentInjector,
+    private readonly ngZone: NgZone
+  ) {}
+
+  private finishedExercisesSub?: Subscription;
+  private availableExercisesSub?: Subscription;
+
+  // AngularFirestore.collection() constructs an AngularFirestoreCollection
+  // whose field initializer calls inject(EnvironmentInjector). That only
+  // works inside an injection context, so `new` must happen via
+  // runInInjectionContext instead of a plain (ngOnInit-time) call.
+  private collection<T>(path: string): AngularFirestoreCollection<T> {
+    return runInInjectionContext(this.injector, () =>
+      this.db.collection<T>(path)
+    );
+  }
 
   private readonly exercises: Exercise[] = [];
 
   private runningExercise!: Exercise | null;
 
   fetchAvailableExercises() {
-    this.db
-      .collection('exercises')
-      .snapshotChanges()
-      .pipe(
-        map((docArray) => {
-          return docArray.map((doc) => {
-            return {
-              id: doc.payload.doc.id,
-              name: (doc.payload.doc.data() as any).name,
-              duration: (doc.payload.doc.data() as any).duration,
-              calories: (doc.payload.doc.data() as any).calories,
-            };
+    // One-shot get() instead of the snapshotChanges() listener: the compat
+    // listener pipeline emits outside the Angular zone and does not
+    // reliably deliver here, leaving subscribers on `null` (infinite
+    // spinner). The exercises catalog is static reference data, so a
+    // single fetch is enough. ngZone.run guards emission regardless of
+    // the zone the Firestore promise resolves in, and the error path
+    // emits [] so a failed fetch (e.g. permission-denied) stops the
+    // spinner instead of hanging forever.
+    this.availableExercisesSub?.unsubscribe();
+    this.availableExercisesSub = this.collection<Exercise>('exercises')
+      .get()
+      .pipe(timeout({ first: 10_000 }))
+      .subscribe({
+        next: (snapshot) => {
+          this.ngZone.run(() => {
+            this.availableExercises = snapshot.docs.map((doc) => ({
+              ...doc.data(),
+              id: doc.id,
+            }));
+            this.exercisesChanged.next([...this.availableExercises]);
           });
-        })
-      )
-      .subscribe((exercises: Exercise[]) => {
-        this.availableExercises = exercises;
-        this.exercisesChanged.next([...this.availableExercises]);
+        },
+        error: (error) => {
+          console.error('Failed to load exercises:', error);
+          this.ngZone.run(() => {
+            this.availableExercises = [];
+            this.exercisesChanged.next([]);
+          });
+        },
       });
   }
 
@@ -76,15 +114,17 @@ export class TrainingService {
   }
 
   fetchCompleteOrCancelExercises() {
-    this.db
-      .collection<Exercise>('finishedExercises')
+    this.finishedExercisesSub?.unsubscribe();
+    this.finishedExercisesSub = this.collection<Exercise>('finishedExercises')
       .valueChanges()
       .subscribe((exercises: Exercise[]) => {
-        this.finishedExChanged.next([...exercises]);
+        this.ngZone.run(() => {
+          this.finishedExChanged.next([...exercises]);
+        });
       });
   }
 
   private addDataToDatabase(exercise: Exercise) {
-    void this.db.collection('finishedExercises').add(exercise);
+    void this.collection<Exercise>('finishedExercises').add(exercise);
   }
 }

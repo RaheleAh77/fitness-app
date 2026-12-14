@@ -1,11 +1,15 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import moment from 'jalali-moment';
+import { LanguageService } from '../services/language.service';
 
 @Pipe({
   standalone: false,
   name: 'persianDate',
+  pure: false,
 })
 export class PersianDatePipe implements PipeTransform {
+  constructor(private readonly languageService: LanguageService) {}
+
   transform(
     value: Date | string | { seconds: number; nanoseconds: number }
   ): string {
@@ -34,7 +38,8 @@ export class PersianDatePipe implements PipeTransform {
       return 'Invalid Date';
     }
 
-    const persianDate = moment(date).locale('fa').format('YYYY/MM/DD');
-    return persianDate;
+    return this.languageService.language === 'en'
+      ? new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' }).format(date)
+      : moment(date).locale('fa').format('YYYY/MM/DD');
   }
 }

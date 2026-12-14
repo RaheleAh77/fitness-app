@@ -8,6 +8,7 @@ import {
 import { AuthService } from 'src/app/auth/services/auth.service';
 import { Subscription } from 'rxjs';
 import { ThemeService } from 'src/app/shared/services/theme.service';
+import { LanguageService } from 'src/app/shared/services/language.service';
 
 @Component({
   standalone: false,
@@ -19,11 +20,13 @@ export class HeaderComponent implements OnInit, OnDestroy {
   @Output() sidenavToggle = new EventEmitter<void>();
   isAuth = false;
   isDarkMode = false;
+  language = 'fa';
   private readonly subscription = new Subscription();
 
   constructor(
     private readonly authService: AuthService,
-    private readonly themeService: ThemeService
+    private readonly themeService: ThemeService,
+    private readonly languageService: LanguageService
   ) {}
 
   ngOnInit() {
@@ -37,6 +40,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
         this.isDarkMode = theme === 'dark';
       })
     );
+    this.subscription.add(
+      this.languageService.language$.subscribe((language) => {
+        this.language = language;
+      })
+    );
   }
 
   ngOnDestroy() {
@@ -48,6 +56,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   toggleTheme() {
     this.themeService.toggleTheme();
+  }
+
+  toggleLanguage() {
+    this.languageService.toggleLanguage();
   }
 
   logoutAccount() {

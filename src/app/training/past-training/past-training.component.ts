@@ -23,7 +23,7 @@ export class PastTrainingComponent implements OnInit, AfterViewInit,OnDestroy {
   dataSource = new MatTableDataSource<Exercise>();
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
-  private finishedExSubs!: Subscription;
+  private finishedExSubs?: Subscription;
 
   constructor(private readonly trainingService: TrainingService) {}
 
@@ -37,7 +37,7 @@ export class PastTrainingComponent implements OnInit, AfterViewInit,OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.finishedExSubs.unsubscribe();
+    this.finishedExSubs?.unsubscribe();
   }
 
   ngAfterViewInit() {

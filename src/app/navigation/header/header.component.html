@@ -3,14 +3,13 @@
     <button
       mat-icon-button
       class="example-icon"
-      aria-label="Example icon-button with menu icon"
+      [attr.aria-label]="'nav.menu' | translate"
       (click)="onToggleSidenav()"
       disableRipple
     >
       <mat-icon>menu</mat-icon>
     </button>
   </div>
-
   <span class="example-spacer"></span>
   <nav class="desktop-nav">
     <a
@@ -19,6 +18,7 @@
       [routerLink]="['/home']"
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
+      [attr.aria-label]="'nav.home' | translate"
       disableRipple
       ><mat-icon>home</mat-icon></a
     >
@@ -28,6 +28,7 @@
       [routerLink]="['/signup']"
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
+      [attr.aria-label]="'nav.signup' | translate"
       disableRipple
       ><mat-icon>person_add</mat-icon></a
     >
@@ -37,6 +38,7 @@
       [routerLink]="['/login']"
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
+      [attr.aria-label]="'nav.login' | translate"
       disableRipple
       ><mat-icon>login</mat-icon></a
     >
@@ -46,24 +48,43 @@
       [routerLink]="['/training']"
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
+      [attr.aria-label]="'nav.workouts' | translate"
       disableRipple
       ><mat-icon>fitness_center</mat-icon></a
     >
-    <a mat-icon-button *ngIf="isAuth" (click)="logoutAccount()" disableRipple
+    <a
+      mat-icon-button
+      *ngIf="isAuth"
+      (click)="logoutAccount()"
+      [attr.aria-label]="'nav.logout' | translate"
+      disableRipple
       ><mat-icon>logout</mat-icon></a
     >
   </nav>
+  <button
+    mat-button
+    class="language-toggle"
+    type="button"
+    [attr.aria-label]="
+      (language === 'fa' ? 'nav.switchToEnglish' : 'nav.switchToPersian')
+        | translate
+    "
+    (click)="toggleLanguage()"
+    disableRipple
+  >
+    <mat-icon aria-hidden="true">translate</mat-icon
+    ><span>{{ language === "fa" ? "EN" : "فا" }}</span>
+  </button>
   <a
     mat-icon-button
     class="theme-toggle"
     type="button"
     [attr.aria-label]="
-      isDarkMode ? 'فعال‌کردن حالت روشن' : 'فعال‌کردن حالت تاریک'
+      (isDarkMode ? 'nav.lightMode' : 'nav.darkMode') | translate
     "
     [attr.aria-pressed]="isDarkMode"
     (click)="toggleTheme()"
     disableRipple
+    ><mat-icon>{{ isDarkMode ? "light_mode" : "dark_mode" }}</mat-icon></a
   >
-    <mat-icon>{{ isDarkMode ? "light_mode" : "dark_mode" }}</mat-icon>
-  </a>
 </mat-toolbar>

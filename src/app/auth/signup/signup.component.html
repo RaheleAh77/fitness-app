@@ -1,46 +1,41 @@
-<section class="auth-page" dir="rtl">
+<section class="auth-page">
   <div class="auth-shell">
-    <aside class="auth-visual" aria-label="تمرین، با برنامه">
+    <aside class="auth-visual" [attr.aria-label]="'auth.brand' | translate">
       <div class="auth-brand">
-        <span class="auth-brand-mark" aria-hidden="true">
-          <mat-icon>fitness_center</mat-icon>
-        </span>
-        <span class="auth-brand-name">FITNESS</span>
+        <span class="auth-brand-mark" aria-hidden="true"
+          ><mat-icon>fitness_center</mat-icon></span
+        ><span class="auth-brand-name">FITNESS</span>
       </div>
-
       <div class="auth-visual-copy">
-        <p class="auth-visual-kicker">شروعی که برای خودته</p>
-        <h1>شروع تو،<br /><span>همین‌جاست.</span></h1>
+        <p class="auth-visual-kicker">{{ "auth.signup.kicker" | translate }}</p>
+        <h1>
+          {{ "auth.signup.visualTitle" | translate }}<br /><span>{{
+            "auth.signup.visualAccent" | translate
+          }}</span>
+        </h1>
         <p class="auth-visual-description">
-          یک حساب بساز، برنامه‌ات را دنبال کن و پیشرفتت را ببین.
+          {{ "auth.signup.visualDescription" | translate }}
         </p>
       </div>
-
       <div class="auth-orbit-card" aria-hidden="true">
-        <span class="auth-orbit">
-          <mat-icon>bolt</mat-icon>
-        </span>
-        <span class="auth-orbit-copy">
-          <span>از همین امروز</span>
-          <strong>فقط یک قدم با شروع فاصله داری.</strong>
-        </span>
-        <mat-icon class="auth-orbit-arrow">north_east</mat-icon>
+        <span class="auth-orbit"><mat-icon>bolt</mat-icon></span
+        ><span class="auth-orbit-copy"
+          ><span>{{ "auth.today" | translate }}</span
+          ><strong>{{ "auth.oneStep" | translate }}</strong></span
+        ><mat-icon class="auth-orbit-arrow">north_east</mat-icon>
       </div>
-
       <div class="auth-visual-footer">
-        <span class="auth-footer-dot"></span>
-        <span>مسیرت را با ریتم خودت ادامه بده</span>
+        <span class="auth-footer-dot"></span
+        ><span>{{ "auth.footer" | translate }}</span>
       </div>
     </aside>
-
     <main class="auth-content">
       <div class="auth-content-inner">
         <div class="auth-heading">
-          <p class="auth-eyebrow">شروع مسیر</p>
-          <h2 id="signup-title">حساب تازه بساز</h2>
-          <p>چند قدم کوتاه تا شروع برنامه‌ی تمرینی‌ات.</p>
+          <p class="auth-eyebrow">{{ "auth.signup.eyebrow" | translate }}</p>
+          <h2 id="signup-title">{{ "auth.signup.title" | translate }}</h2>
+          <p>{{ "auth.signup.description" | translate }}</p>
         </div>
-
         <form
           class="auth-form"
           #singUpForm="ngForm"
@@ -48,12 +43,12 @@
           aria-labelledby="signup-title"
         >
           <mat-form-field appearance="outline">
-            <mat-label>ایمیل</mat-label>
-            <mat-icon matPrefix aria-hidden="true">mail_outline</mat-icon>
+            <mat-label>{{ "auth.email" | translate }}</mat-label
+            ><mat-icon matPrefix aria-hidden="true">mail_outline</mat-icon>
             <input
               type="email"
               matInput
-              id=""
+              id
               name="email"
               autocomplete="email"
               dir="ltr"
@@ -68,25 +63,23 @@
                 email.hasError('email') &&
                 !email.hasError('required')
               "
+              >{{ "auth.emailInvalid" | translate }}</mat-error
             >
-              لطفا یک ایمیل معتبر وارد کنید.
-            </mat-error>
-            <mat-error *ngIf="email.hasError('required')">
-              ایمیل الزامی است نباید خالی باشد.
-            </mat-error>
+            <mat-error *ngIf="email.hasError('required')">{{
+              "auth.emailRequired" | translate
+            }}</mat-error>
           </mat-form-field>
-
           <mat-form-field
             appearance="outline"
-            hintLabel="رمز عبور حداقل باید شش کاراکتر داشته باشد."
+            [hintLabel]="'auth.passwordHint' | translate"
           >
-            <mat-label>رمز عبور</mat-label>
-            <mat-icon matPrefix aria-hidden="true">lock_outline</mat-icon>
+            <mat-label>{{ "auth.password" | translate }}</mat-label
+            ><mat-icon matPrefix aria-hidden="true">lock_outline</mat-icon>
             <input
               type="password"
               #password="ngModel"
               matInput
-              id=""
+              id
               name="password"
               autocomplete="new-password"
               dir="ltr"
@@ -94,43 +87,41 @@
               minlength="6"
               ngModel
             />
-            <mat-hint align="end">
-              <span dir="ltr">{{ password.value?.length || 0 }} / 6</span>
-            </mat-hint>
-            <mat-error *ngIf="password.dirty || password.touched">
-              رمز عبور حداقل باید شش کاراکتر داشته باشد.
-            </mat-error>
+            <mat-hint align="end"
+              ><span dir="ltr"
+                >{{ password.value?.length || 0 }} / 6</span
+              ></mat-hint
+            >
+            <mat-error *ngIf="password.dirty || password.touched">{{
+              "auth.passwordHint" | translate
+            }}</mat-error>
           </mat-form-field>
-
           <mat-form-field appearance="outline">
-            <mat-label>تاریخ تولد</mat-label>
+            <mat-label>{{ "auth.birthDate" | translate }}</mat-label>
             <input
               matInput
+              id
               [matDatepicker]="picker"
-              id=""
               name="date"
               required
-              placeholder="انتخاب تاریخ"
+              [placeholder]="'auth.selectDate' | translate"
               ngModel
             />
             <mat-datepicker-toggle
               matIconSuffix
               [for]="picker"
-              aria-label="انتخاب تاریخ تولد"
-            ></mat-datepicker-toggle>
-            <mat-datepicker #picker></mat-datepicker>
+              [attr.aria-label]="'auth.selectBirthDate' | translate"
+            ></mat-datepicker-toggle
+            ><mat-datepicker #picker></mat-datepicker>
           </mat-form-field>
-
           <mat-checkbox
             class="auth-terms"
             ngModel
             name="condition"
             required
             color="primary"
+            >{{ "auth.terms" | translate }}</mat-checkbox
           >
-            شرایط و ضوابط را می‌پذیرم
-          </mat-checkbox>
-
           <button
             *ngIf="!isLoading"
             class="auth-submit"
@@ -139,8 +130,8 @@
             color="primary"
             [disabled]="singUpForm.invalid"
           >
-            ثبت‌نام
-            <mat-icon aria-hidden="true">arrow_back</mat-icon>
+            {{ "auth.signUp" | translate
+            }}<mat-icon aria-hidden="true">arrow_back</mat-icon>
           </button>
           <mat-spinner
             *ngIf="isLoading"
@@ -148,10 +139,9 @@
             diameter="28"
           ></mat-spinner>
         </form>
-
         <p class="auth-switch">
-          قبلا ثبت‌نام کردی؟
-          <a routerLink="/login">وارد شو</a>
+          {{ "auth.hasAccount" | translate }}
+          <a routerLink="/login">{{ "auth.logIn" | translate }}</a>
         </p>
       </div>
     </main>

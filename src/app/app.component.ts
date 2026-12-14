@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ThemeService } from './shared/services/theme.service';
+import { LanguageService } from './shared/services/language.service';
 
 @Component({
   standalone: false,
@@ -10,9 +11,13 @@ import { ThemeService } from './shared/services/theme.service';
 export class AppComponent implements OnInit {
   title = 'fitness';
 
-  constructor(private readonly themeService: ThemeService) {}
+  constructor(
+    private readonly themeService: ThemeService,
+    private readonly languageService: LanguageService
+  ) {}
 
   ngOnInit(): void {
     this.themeService.initialize();
+    this.languageService.initialize();
   }
 }

@@ -48,6 +48,10 @@
   --border-focus: #b794f4;
 }
 
+:root[data-language="en"] {
+  --font-family: "Amiri", Georgia, serif !important;
+}
+
 html,
 body {
   height: 100%;
@@ -56,6 +60,10 @@ body {
   font-weight: 400;
   background-color: var(--background);
   color: var(--text-primary);
+}
+
+[dir="ltr"] .auth-shell {
+  direction: ltr;
 }
 body {
   margin: 0;

@@ -4,101 +4,110 @@
       <div class="intro-mark" aria-hidden="true">
         <mat-icon>fitness_center</mat-icon>
       </div>
-
       <div class="intro-copy">
-        <p class="session-kicker">جلسه امروز</p>
-        <h1>حرکت کن،<br /><span>قدرتمندتر شو.</span></h1>
+        <p class="session-kicker">{{ "training.today" | translate }}</p>
+        <h1>
+          {{ "training.move" | translate }}<br /><span>{{
+            "training.moveAccent" | translate
+          }}</span>
+        </h1>
       </div>
-
       <div class="session-status">
-        <span class="status-dot"></span>
-        آماده برای شروع
+        <span class="status-dot"></span>{{ "training.ready" | translate }}
       </div>
     </aside>
-
     <div class="selection-panel">
       <header class="panel-heading">
         <div>
-          <p class="panel-kicker">انتخاب تمرین</p>
-          <h2>چه تمرینی می‌خواهی انجام دهی؟</h2>
+          <p class="panel-kicker">{{ "training.chooseKicker" | translate }}</p>
+          <h2>{{ "training.chooseTitle" | translate }}</h2>
         </div>
-        <span class="step-number" aria-label="مرحله اول">۰۱</span>
+        <span
+          class="step-number"
+          [attr.aria-label]="'training.stepOne' | translate"
+          >۰۱</span
+        >
       </header>
-
       <form
         class="training-form"
         (ngSubmit)="onStartTraining(formTraining)"
         #formTraining="ngForm"
       >
-        <div class="loading-state" *ngIf="exercises === null">
-          <mat-spinner diameter="34"></mat-spinner>
-          <span>در حال آماده‌سازی تمرین‌ها</span>
+        <div class="loading-state" *ngIf="isLoading">
+          <mat-spinner diameter="34"></mat-spinner
+          ><span>{{ "training.loading" | translate }}</span>
         </div>
-
         <mat-form-field
           appearance="outline"
           class="exercise-field"
-          *ngIf="exercises !== null"
+          *ngIf="!isLoading"
         >
-          <mat-label>ورزش موردنظر</mat-label>
-          <mat-icon matPrefix>directions_run</mat-icon>
+          <mat-label>{{ "training.exercise" | translate }}</mat-label
+          ><mat-icon matPrefix>directions_run</mat-icon>
           <mat-select
             [(ngModel)]="selectedExerciseId"
             name="exercise"
             required
-            placeholder="یک تمرین انتخاب کنید"
+            [placeholder]="'training.selectExercise' | translate"
           >
             <mat-option
               *ngFor="let exercise of exercises"
               [value]="exercise.id"
+              >{{ exercise.name }}</mat-option
             >
-              {{ exercise.name }}
-            </mat-option>
           </mat-select>
           <mat-error
             *ngIf="formTraining.controls['exercise']?.errors?.['required']"
+            >{{ "training.exerciseRequired" | translate }}</mat-error
           >
-            انتخاب ورزش الزامی است.
-          </mat-error>
         </mat-form-field>
-
         <div class="exercise-preview" [class.is-active]="selectedExercise">
           <div class="preview-main">
             <div class="preview-icon">
-              <mat-icon>{{ selectedExercise ? 'bolt' : 'self_improvement' }}</mat-icon>
+              <mat-icon>{{
+                selectedExercise ? "bolt" : "self_improvement"
+              }}</mat-icon>
             </div>
             <div>
-              <span class="preview-label">
-                {{ selectedExercise ? 'تمرین انتخاب‌شده' : 'برای شروع آماده‌ای؟' }}
-              </span>
-              <strong>
-                {{ selectedExercise?.name || 'یک ورزش را از لیست بالا انتخاب کنید' }}
-              </strong>
+              <span class="preview-label">{{
+                (selectedExercise
+                  ? "training.selected"
+                  : "training.choosePrompt"
+                ) | translate
+              }}</span
+              ><strong>{{
+                selectedExercise?.name ||
+                  ("training.chooseFromList" | translate)
+              }}</strong>
             </div>
           </div>
-
           <div class="preview-stats" *ngIf="selectedExercise">
             <div>
-              <mat-icon>schedule</mat-icon>
-              <span>مدت زمان</span>
-              <strong>{{ selectedExercise.duration }} ثانیه</strong>
+              <mat-icon>schedule</mat-icon
+              ><span>{{ "training.duration" | translate }}</span
+              ><strong
+                >{{ selectedExercise.duration }}
+                {{ "training.seconds" | translate }}</strong
+              >
             </div>
             <div>
-              <mat-icon>local_fire_department</mat-icon>
-              <span>انرژی</span>
-              <strong>{{ selectedExercise.calories }} کالری</strong>
+              <mat-icon>local_fire_department</mat-icon
+              ><span>{{ "training.energy" | translate }}</span
+              ><strong
+                >{{ selectedExercise.calories }}
+                {{ "training.calories" | translate }}</strong
+              >
             </div>
           </div>
         </div>
-
         <button
           mat-raised-button
           class="start-button"
           type="submit"
           [disabled]="formTraining.invalid"
         >
-          <span>شروع تمرین</span>
-          <mat-icon>arrow_back</mat-icon>
+          <span>{{ "training.start" | translate }}</span
+          ><mat-icon>arrow_back</mat-icon>
         </button>
       </form>
     </div>

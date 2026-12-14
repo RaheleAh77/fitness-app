@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { TrainingService } from './services/training.service';
 
 @Component({
@@ -8,16 +8,16 @@ import { TrainingService } from './services/training.service';
   styleUrls: ['./training.component.css'],
 })
 export class TrainingComponent implements OnInit {
-  ongoingTraining: boolean = false;
+  ongoingTraining = signal(false);
 
   constructor(private readonly trainingService: TrainingService) {}
 
   ngOnInit(): void {
     this.trainingService.exerciseChanged.subscribe((exercise) => {
       if (exercise) {
-        this.ongoingTraining = true;
+        this.ongoingTraining.set(true);
       } else {
-        this.ongoingTraining = false;
+        this.ongoingTraining.set(false);
       }
     });
   }

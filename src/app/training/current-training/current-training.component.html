@@ -2,38 +2,37 @@
   <div class="active-workout-card">
     <header class="active-header">
       <div class="live-mark">
-        <span></span>
-        در حال انجام
+        <span></span>{{ "training.live" | translate }}
       </div>
-      <p>تمرین فعال</p>
+      <p>{{ "training.active" | translate }}</p>
     </header>
-
     <div class="workout-orb">
       <div class="orb-rings" aria-hidden="true"></div>
       <mat-progress-spinner
         class="workout-progress"
         [color]="color"
         [mode]="mode"
-        [value]="value"
+        [value]="value()"
         diameter="238"
         strokeWidth="8"
-      >
-      </mat-progress-spinner>
+      ></mat-progress-spinner>
       <div class="progress-copy">
-        <strong>{{ value }}</strong>
-        <span>درصد پیشرفت</span>
+        <strong>{{ value() }}</strong
+        ><span>{{ "training.progress" | translate }}</span>
       </div>
     </div>
-
     <div class="active-copy">
-      <p>تمرین انتخاب‌شده</p>
+      <p>{{ "training.selectedExercise" | translate }}</p>
       <h1>{{ runningExercise.name }}</h1>
-      <span>ادامه بده؛ فقط همین قدم باقی مانده.</span>
+      <span>{{ "training.keepGoing" | translate }}</span>
     </div>
-
-    <button mat-raised-button class="stop-button" type="button" (click)="onStop()">
-      <mat-icon>stop</mat-icon>
-      توقف تمرین
+    <button
+      mat-raised-button
+      class="stop-button"
+      type="button"
+      (click)="onStop()"
+    >
+      <mat-icon>stop</mat-icon>{{ "training.stop" | translate }}
     </button>
   </div>
 </section>
