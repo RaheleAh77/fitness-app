@@ -84,32 +84,39 @@
               (blur)="markPasswordTouched()"
             />
             <mat-hint align="end"
-              ><span dir="ltr"
-                >{{ password.length || 0 }} / 6</span
-              ></mat-hint
+              ><span dir="ltr">{{ password.length || 0 }} / 6</span></mat-hint
             >
             @if (passwordInvalid) {
               <mat-error>{{ "auth.passwordHint" | translate }}</mat-error>
             }
           </mat-form-field>
-          @if (!isLoading) {
-            <button
-              class="auth-submit"
-              type="submit"
-              mat-raised-button
-              color="primary"
-              [disabled]="email === '' || password.length < 6"
-            >
-              {{ "auth.signIn" | translate
-              }}<mat-icon aria-hidden="true">arrow_back</mat-icon>
-            </button>
-          }
-          @if (isLoading) {
-            <mat-spinner
-              class="auth-spinner"
-              diameter="28"
-            ></mat-spinner>
-          }
+          <button
+            class="auth-submit"
+            type="submit"
+            mat-raised-button
+            color="primary"
+            [disabled]="isLoading || email === '' || password.length < 6"
+            [attr.aria-busy]="isLoading"
+          >
+            @if (isLoading) {
+              <mat-spinner
+                class="auth-button-spinner"
+                diameter="20"
+              ></mat-spinner>
+            } @else {
+              @if (language === "fa") {
+                <span class="auth-submit-label" dir="rtl">
+                  <span>{{ "auth.signIn" | translate }}</span>
+                  <mat-icon dir="ltr" aria-hidden="true">arrow_back</mat-icon>
+                </span>
+              } @else {
+                <span class="auth-submit-label" dir="ltr">
+                  <mat-icon dir="ltr" aria-hidden="true">arrow_back</mat-icon>
+                  <span>{{ "auth.signIn" | translate }}</span>
+                </span>
+              }
+            }
+          </button>
         </form>
         <p class="auth-switch">
           {{ "auth.noAccount" | translate }}

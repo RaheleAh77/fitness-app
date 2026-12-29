@@ -30,33 +30,31 @@ export class AuthService {
     this.uiService.loadingState.next(true);
     this.fireAuth
       .createUserWithEmailAndPassword(authData.email, authData.password)
-      .then((result) => {
-        this.uiService.loadingState.next(false);
+      .then(() => {
         this.successfulAuth();
       })
       .catch((error) => {
-        this.uiService.loadingState.next(false);
         this.snackbar.open(this.getPersianErrorMessage(error, 'register'), '', {
           duration: 3000,
         });
         this.failfullAuth();
-      });
+      })
+      .finally(() => this.uiService.loadingState.next(false));
   }
 
   login(authData: AuthData) {
     this.uiService.loadingState.next(true);
     this.fireAuth
       .signInWithEmailAndPassword(authData.email, authData.password)
-      .then((result) => {
-        this.uiService.loadingState.next(false);
+      .then(() => {
         this.successfulAuth();
       })
       .catch((error) => {
-        this.uiService.loadingState.next(false);
         this.snackbar.open(this.getPersianErrorMessage(error, 'login'), '', {
           duration: 3000,
         });
-      });
+      })
+      .finally(() => this.uiService.loadingState.next(false));
   }
 
   logout() {

@@ -543,10 +543,23 @@ mat-paginator .mat-mdc-paginator-container {
   transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
 }
 
+.auth-submit-label {
+  display: inline-flex;
+  align-items: center;
+}
+
 .auth-submit mat-icon {
   margin-inline-start: 0.45rem;
   color: inherit;
   font-size: 1.1rem;
+}
+
+.auth-submit-label mat-icon {
+  margin-inline-start: 0;
+}
+
+.auth-button-spinner {
+  --mdc-circular-progress-active-indicator-color: #fff;
 }
 
 .auth-submit:hover:not(:disabled) {
