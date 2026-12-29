@@ -60,10 +60,16 @@ export class AuthService {
   }
 
   logout() {
-    void this.fireAuth.signOut();
-    this.isAuthenticated = false;
-    this.authChange.next(false);
-    void this.router.navigate(['/login']);
+    this.fireAuth
+      .signOut()
+      .then(() => this.router.navigate(['/login']))
+      .catch((error: { message?: string }) => {
+        this.snackbar.open(
+          error.message ?? 'خروج ناموفق بود؛ دوباره تلاش کن.',
+          '',
+          { duration: 3000 }
+        );
+      });
   }
 
   isAuth() {
@@ -71,14 +77,10 @@ export class AuthService {
   }
 
   private successfulAuth() {
-    this.isAuthenticated = true;
-    this.authChange.next(true);
     void this.router.navigate(['/training']);
   }
 
   private failfullAuth() {
-    this.isAuthenticated = false;
-    this.authChange.next(false);
     void this.router.navigate(['/signup']);
   }
 

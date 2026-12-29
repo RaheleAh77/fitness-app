@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { inject, NgModule, provideAppInitializer } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -33,9 +33,13 @@ import { MatPaginatorIntl } from '@angular/material/paginator';
 import {PersianPaginatorIntl}from './shared/adapters/persian-paginator-intl';
 import {AngularFireModule} from '@angular/fire/compat';
 import { environment } from 'src/environments/environment';import 'firebase/compat/firestore';
-import { AngularFireAuthModule } from '@angular/fire/compat/auth';
+import {
+  AngularFireAuthModule,
+  PERSISTENCE,
+} from '@angular/fire/compat/auth';
 import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
 import { UIService } from './shared/services/ui.service';
+import { firstValueFrom } from 'rxjs';
 
 @NgModule({
   declarations: [
@@ -65,6 +69,9 @@ import { UIService } from './shared/services/ui.service';
     AngularFireModule.initializeApp(environment.firebase),
   ],
   providers: [
+    provideAppInitializer(() =>
+      firstValueFrom(inject(AuthService).authState$)
+    ),
     {
       provide: DateAdapter,
       useClass: MaterialPersianDateAdapter,
@@ -75,6 +82,7 @@ import { UIService } from './shared/services/ui.service';
       useValue: PERSIAN_DATE_FORMATS,
     },
     {provide:MatPaginatorIntl,useClass:PersianPaginatorIntl},
+    { provide: PERSISTENCE, useValue: 'session' },
     AuthService,
     TrainingService,
     UIService
