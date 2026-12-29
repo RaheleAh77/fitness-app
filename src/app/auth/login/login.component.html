@@ -38,8 +38,7 @@
         </div>
         <form
           class="auth-form"
-          #loginForm="ngForm"
-          (ngSubmit)="onSubmit(loginForm)"
+          (ngSubmit)="onSubmit()"
           aria-labelledby="login-title"
         >
           <mat-form-field appearance="outline">
@@ -54,20 +53,16 @@
               dir="ltr"
               required
               email
-              #email="ngModel"
-              ngModel
+              [value]="email"
+              (input)="email = $event.target.value"
+              (blur)="markEmailTouched()"
             />
-            <mat-error
-              *ngIf="
-                (email.dirty || email.touched) &&
-                email.hasError('email') &&
-                !email.hasError('required')
-              "
-              >{{ "auth.emailInvalid" | translate }}</mat-error
-            >
-            <mat-error *ngIf="email.hasError('required')">{{
-              "auth.emailRequired" | translate
-            }}</mat-error>
+            @if (emailInvalid) {
+              <mat-error>{{ "auth.emailInvalid" | translate }}</mat-error>
+            }
+            @if (emailRequired) {
+              <mat-error>{{ "auth.emailRequired" | translate }}</mat-error>
+            }
           </mat-form-field>
           <mat-form-field
             appearance="outline"
@@ -77,7 +72,6 @@
             ><mat-icon matPrefix aria-hidden="true">lock_outline</mat-icon>
             <input
               type="password"
-              #password="ngModel"
               matInput
               id=""
               name="password"
@@ -85,33 +79,37 @@
               dir="ltr"
               required
               minlength="6"
-              ngModel
+              [value]="password"
+              (input)="password = $event.target.value"
+              (blur)="markPasswordTouched()"
             />
             <mat-hint align="end"
               ><span dir="ltr"
-                >{{ password.value?.length || 0 }} / 6</span
+                >{{ password.length || 0 }} / 6</span
               ></mat-hint
             >
-            <mat-error *ngIf="password.dirty || password.touched">{{
-              "auth.passwordHint" | translate
-            }}</mat-error>
+            @if (passwordInvalid) {
+              <mat-error>{{ "auth.passwordHint" | translate }}</mat-error>
+            }
           </mat-form-field>
-          <button
-            *ngIf="!isLoading"
-            class="auth-submit"
-            type="submit"
-            mat-raised-button
-            color="primary"
-            [disabled]="loginForm.invalid"
-          >
-            {{ "auth.signIn" | translate
-            }}<mat-icon aria-hidden="true">arrow_back</mat-icon>
-          </button>
-          <mat-spinner
-            *ngIf="isLoading"
-            class="auth-spinner"
-            diameter="28"
-          ></mat-spinner>
+          @if (!isLoading) {
+            <button
+              class="auth-submit"
+              type="submit"
+              mat-raised-button
+              color="primary"
+              [disabled]="email === '' || password.length < 6"
+            >
+              {{ "auth.signIn" | translate
+              }}<mat-icon aria-hidden="true">arrow_back</mat-icon>
+            </button>
+          }
+          @if (isLoading) {
+            <mat-spinner
+              class="auth-spinner"
+              diameter="28"
+            ></mat-spinner>
+          }
         </form>
         <p class="auth-switch">
           {{ "auth.noAccount" | translate }}

@@ -33,34 +33,34 @@
         (ngSubmit)="onStartTraining(formTraining)"
         #formTraining="ngForm"
       >
-        <div class="loading-state" *ngIf="isLoading">
-          <mat-spinner diameter="34"></mat-spinner
-          ><span>{{ "training.loading" | translate }}</span>
-        </div>
-        <mat-form-field
-          appearance="outline"
-          class="exercise-field"
-          *ngIf="!isLoading"
-        >
-          <mat-label>{{ "training.exercise" | translate }}</mat-label
-          ><mat-icon matPrefix>directions_run</mat-icon>
-          <mat-select
-            [(ngModel)]="selectedExerciseId"
-            name="exercise"
-            required
-            [placeholder]="'training.selectExercise' | translate"
+        @if (isLoading) {
+          <div class="loading-state">
+            <mat-spinner diameter="34"></mat-spinner
+            ><span>{{ "training.loading" | translate }}</span>
+          </div>
+        }
+        @if (!isLoading) {
+          <mat-form-field
+            appearance="outline"
+            class="exercise-field"
           >
-            <mat-option
-              *ngFor="let exercise of exercises"
-              [value]="exercise.id"
-              >{{ exercise.name }}</mat-option
+            <mat-label>{{ "training.exercise" | translate }}</mat-label
+            ><mat-icon matPrefix>directions_run</mat-icon>
+            <mat-select
+              [(ngModel)]="selectedExerciseId"
+              name="exercise"
+              required
+              [placeholder]="'training.selectExercise' | translate"
             >
-          </mat-select>
-          <mat-error
-            *ngIf="formTraining.controls['exercise']?.errors?.['required']"
-            >{{ "training.exerciseRequired" | translate }}</mat-error
-          >
-        </mat-form-field>
+              @for (exercise of exercises; track exercise.id) {
+                <mat-option [value]="exercise.id">{{ exercise.name }}</mat-option>
+              }
+            </mat-select>
+            @if (formTraining.controls['exercise']?.errors?.['required']) {
+              <mat-error>{{ "training.exerciseRequired" | translate }}</mat-error>
+            }
+          </mat-form-field>
+        }
         <div class="exercise-preview" [class.is-active]="selectedExercise">
           <div class="preview-main">
             <div class="preview-icon">
@@ -81,24 +81,26 @@
               }}</strong>
             </div>
           </div>
-          <div class="preview-stats" *ngIf="selectedExercise">
-            <div>
-              <mat-icon>schedule</mat-icon
-              ><span>{{ "training.duration" | translate }}</span
-              ><strong
-                >{{ selectedExercise.duration }}
-                {{ "training.seconds" | translate }}</strong
-              >
+          @if (selectedExercise) {
+            <div class="preview-stats">
+              <div>
+                <mat-icon>schedule</mat-icon
+                ><span>{{ "training.duration" | translate }}</span
+                ><strong
+                  >{{ selectedExercise.duration }}
+                  {{ "training.seconds" | translate }}</strong
+                >
+              </div>
+              <div>
+                <mat-icon>local_fire_department</mat-icon
+                ><span>{{ "training.energy" | translate }}</span
+                ><strong
+                  >{{ selectedExercise.calories }}
+                  {{ "training.calories" | translate }}</strong
+                >
+              </div>
             </div>
-            <div>
-              <mat-icon>local_fire_department</mat-icon
-              ><span>{{ "training.energy" | translate }}</span
-              ><strong
-                >{{ selectedExercise.calories }}
-                {{ "training.calories" | translate }}</strong
-              >
-            </div>
-          </div>
+          }
         </div>
         <button
           mat-raised-button

@@ -1,33 +1,39 @@
 <mat-nav-list>
-  <a
-    mat-list-item
-    *ngIf="!isAuth"
-    (click)="onClose()"
-    [routerLink]="['/home']"
-    >{{ "nav.home" | translate }}</a
-  >
-  <a
-    mat-list-item
-    *ngIf="!isAuth"
-    (click)="onClose()"
-    [routerLink]="['/signup']"
-    >{{ "nav.signup" | translate }}</a
-  >
-  <a
-    mat-list-item
-    *ngIf="!isAuth"
-    (click)="onClose()"
-    [routerLink]="['/login']"
-    >{{ "nav.login" | translate }}</a
-  >
-  <a
-    mat-list-item
-    *ngIf="isAuth"
-    (click)="onClose()"
-    [routerLink]="['/training']"
-    >{{ "nav.workouts" | translate }}</a
-  >
-  <a mat-list-item *ngIf="isAuth" (click)="logoutAccount()">{{
-    "nav.logout" | translate
-  }}</a>
+  @if (!isAuth) {
+    <a
+      mat-list-item
+      (click)="onClose()"
+      [routerLink]="['/home']"
+      >{{ "nav.home" | translate }}</a
+    >
+  }
+  @if (!isAuth) {
+    <a
+      mat-list-item
+      (click)="onClose()"
+      [routerLink]="['/signup']"
+      >{{ "nav.signup" | translate }}</a
+    >
+  }
+  @if (!isAuth) {
+    <a
+      mat-list-item
+      (click)="onClose()"
+      [routerLink]="['/login']"
+      >{{ "nav.login" | translate }}</a
+    >
+  }
+  @if (isAuth) {
+    <a
+      mat-list-item
+      (click)="onClose()"
+      [routerLink]="['/training']"
+      >{{ "nav.workouts" | translate }}</a
+    >
+  }
+  @if (isAuth) {
+    <a mat-list-item (click)="logoutAccount()">{{
+      "nav.logout" | translate
+    }}</a>
+  }
 </mat-nav-list>

@@ -1,5 +1,4 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { NgForm } from '@angular/forms';
 import { AuthService } from '../services/auth.service';
 import { UIService } from 'src/app/shared/services/ui.service';
 import { Subscription } from 'rxjs';
@@ -13,6 +12,10 @@ import { Subscription } from 'rxjs';
 export class LoginComponent implements OnInit, OnDestroy {
   isLoading: boolean = false;
   loadingStateSubs!: Subscription;
+  email = '';
+  password = '';
+  emailTouched = false;
+  passwordTouched = false;
   constructor(private readonly authService: AuthService, private readonly uiService: UIService) {}
 
   ngOnInit(): void {
@@ -23,11 +26,31 @@ export class LoginComponent implements OnInit, OnDestroy {
     );
   }
 
-  onSubmit(form: NgForm) {
+  onSubmit() {
     this.authService.login({
-      email: form.value.email,
-      password: form.value.password,
+      email: this.email,
+      password: this.password,
     });
+  }
+
+  markEmailTouched() {
+    this.emailTouched = true;
+  }
+
+  markPasswordTouched() {
+    this.passwordTouched = true;
+  }
+
+  get emailInvalid(): boolean {
+    return this.emailTouched && this.email !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email);
+  }
+
+  get emailRequired(): boolean {
+    return this.emailTouched && this.email === '';
+  }
+
+  get passwordInvalid(): boolean {
+    return this.passwordTouched && this.password.length < 6;
   }
 
   ngOnDestroy() {
