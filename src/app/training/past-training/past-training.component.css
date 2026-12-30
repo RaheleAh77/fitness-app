@@ -1,5 +1,4 @@
 .past-training-page {
-  direction: rtl;
   min-height: calc(100vh - 132px);
   padding: clamp(1.25rem, 4vw, 3.5rem);
   background-color: var(--background);
@@ -143,6 +142,10 @@ mat-row:hover {
 
 .exercise-name {
   color: var(--text-primary);
+}
+
+.date-cell {
+  padding-inline-end: 0;
 }
 
 .table-value,

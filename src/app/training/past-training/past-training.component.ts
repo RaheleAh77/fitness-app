@@ -4,7 +4,9 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Exercise } from '../models/exercise.model';
 import { MatSort } from '@angular/material/sort';
 import { MatPaginator } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { Subscription } from 'rxjs';
+import { LanguageService } from 'src/app/shared/services/language.service';
 
 @Component({
   standalone: false,
@@ -23,21 +25,34 @@ export class PastTrainingComponent implements OnInit, AfterViewInit,OnDestroy {
   dataSource = new MatTableDataSource<Exercise>();
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
-  private finishedExSubs?: Subscription;
+  private readonly subscriptions = new Subscription();
 
-  constructor(private readonly trainingService: TrainingService) {}
+  constructor(
+    private readonly trainingService: TrainingService,
+    private readonly snackBar: MatSnackBar,
+    private readonly languageService: LanguageService
+  ) {}
 
   ngOnInit(): void {
-   this.finishedExSubs= this.trainingService.finishedExChanged.subscribe(
-      (exercises: Exercise[]) => {
+    this.subscriptions.add(
+      this.trainingService.finishedExChanged.subscribe((exercises: Exercise[]) => {
         this.dataSource.data = exercises;
-      }
+      })
+    );
+    this.subscriptions.add(
+      this.trainingService.finishedExercisesError.subscribe(() => {
+        this.snackBar.open(
+          this.languageService.translate('history.loadFailed'),
+          '',
+          { duration: 5000 }
+        );
+      })
     );
     this.trainingService.fetchCompleteOrCancelExercises();
   }
 
   ngOnDestroy(): void {
-    this.finishedExSubs?.unsubscribe();
+    this.subscriptions.unsubscribe();
   }
 
   ngAfterViewInit() {

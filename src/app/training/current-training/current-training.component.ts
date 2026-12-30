@@ -2,9 +2,11 @@ import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { ThemePalette } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ProgressSpinnerMode } from '@angular/material/progress-spinner';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { take } from 'rxjs';
 import { TrainingService } from '../services/training.service';
 import { StopTrainingModalComponent } from './stop-training-modal/stop-training-modal.component';
+import { LanguageService } from 'src/app/shared/services/language.service';
 
 @Component({
   standalone: false,
@@ -20,7 +22,9 @@ export class CurrentTrainingComponent implements OnInit, OnDestroy {
 
   constructor(
     public dialog: MatDialog,
-    private readonly trainingService: TrainingService
+    private readonly trainingService: TrainingService,
+    private readonly snackBar: MatSnackBar,
+    private readonly languageService: LanguageService
   ) {}
 
   get runningExercise() {
@@ -50,7 +54,9 @@ export class CurrentTrainingComponent implements OnInit, OnDestroy {
       this.value.set(progress);
       if (progress === 100) {
         this.clearTimer();
-        this.trainingService.completeExecise();
+        void this.trainingService
+          .completeExecise()
+          .catch((error: unknown) => this.showSaveFailure(error));
       }
     }, tickMs);
   }
@@ -63,7 +69,12 @@ export class CurrentTrainingComponent implements OnInit, OnDestroy {
 
     dialogRef.afterClosed().pipe(take(1)).subscribe((result) => {
       if (result) {
-        this.trainingService.cancelExercise(this.value());
+        void this.trainingService
+          .cancelExercise(this.value())
+          .catch((error: unknown) => {
+            this.showSaveFailure(error);
+            this.startOrResumeTraining();
+          });
       } else {
         this.startOrResumeTraining();
       }
@@ -75,5 +86,14 @@ export class CurrentTrainingComponent implements OnInit, OnDestroy {
       clearInterval(this.timer);
       this.timer = null;
     }
+  }
+
+  private showSaveFailure(error: unknown): void {
+    console.error('Failed to save workout:', error);
+    this.snackBar.open(
+      this.languageService.translate('training.saveFailed'),
+      '',
+      { duration: 5000 }
+    );
   }
 }

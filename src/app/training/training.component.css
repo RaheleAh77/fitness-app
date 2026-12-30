@@ -1,5 +1,4 @@
 .training-page {
-  direction: rtl;
   min-height: calc(100vh - 64px);
   background: var(--background);
 }

@@ -7,6 +7,7 @@ import { NgForm } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { Exercise } from '../models/exercise.model';
 import { TrainingService } from '../services/training.service';
+import { LanguageService } from 'src/app/shared/services/language.service';
 
 @Component({
   standalone: false,
@@ -20,7 +21,8 @@ export class NewTrainingComponent implements OnInit, OnDestroy {
   exercisesSubscription?: Subscription;
   selectedExerciseId: string | null = null;
   constructor(
-    private readonly trainingService: TrainingService
+    private readonly trainingService: TrainingService,
+    private readonly languageService: LanguageService
   ) {}
 
   ngOnInit(): void {
@@ -38,6 +40,10 @@ export class NewTrainingComponent implements OnInit, OnDestroy {
 
   get selectedExercise(): Exercise | null {
     return this.exercises.find((exercise) => exercise.id === this.selectedExerciseId) ?? null;
+  }
+
+  get floatLabel(): 'always' | 'auto' {
+    return this.languageService.language === 'en' ? 'always' : 'auto';
   }
 
   onStartTraining(form: NgForm) {

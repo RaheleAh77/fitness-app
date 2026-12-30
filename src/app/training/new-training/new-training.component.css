@@ -1,5 +1,4 @@
 .new-training-page {
-  direction: rtl;
   min-height: calc(100vh - 64px);
   display: grid;
   place-items: center;
@@ -293,6 +292,10 @@
 
 .start-button:hover:not(:disabled) mat-icon {
   transform: translateX(-4px);
+}
+
+:host-context([dir="ltr"]) .start-button:hover:not(:disabled) mat-icon {
+  transform: translateX(4px);
 }
 
 .start-button:disabled {

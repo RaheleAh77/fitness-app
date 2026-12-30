@@ -29,6 +29,7 @@ import { TrainingService } from './training/services/training.service';
 import { TranslationPipe } from './shared/pipes/translation.pipe';
 import { PersianDatePipe } from './shared/pipes/persian-date.pipe';
 import { TranslatePipe } from './shared/pipes/translate.pipe';
+import { ExerciseNamePipe } from './shared/pipes/exercise-name.pipe';
 import { MatPaginatorIntl } from '@angular/material/paginator';
 import {PersianPaginatorIntl}from './shared/adapters/persian-paginator-intl';
 import {AngularFireModule} from '@angular/fire/compat';
@@ -56,7 +57,8 @@ import { firstValueFrom } from 'rxjs';
     StopTrainingModalComponent,
     TranslationPipe,
     PersianDatePipe,
-    TranslatePipe
+    TranslatePipe,
+    ExerciseNamePipe
   ],
   imports: [
     BrowserModule,

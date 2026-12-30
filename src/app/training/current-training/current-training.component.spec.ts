@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { Subject } from 'rxjs';
+import { LanguageService } from 'src/app/shared/services/language.service';
 import { TrainingService } from '../services/training.service';
 import { StopTrainingModalComponent } from './stop-training-modal/stop-training-modal.component';
 import { CurrentTrainingComponent } from './current-training.component';
@@ -10,6 +12,7 @@ describe('CurrentTrainingComponent', () => {
   let fixture: ComponentFixture<CurrentTrainingComponent>;
   let trainingService: jasmine.SpyObj<TrainingService>;
   let dialog: jasmine.SpyObj<MatDialog>;
+  let snackBar: jasmine.SpyObj<MatSnackBar>;
   let dialogClosed: Subject<boolean | undefined>;
 
   beforeEach(async () => {
@@ -23,7 +26,14 @@ describe('CurrentTrainingComponent', () => {
       duration: 2,
       calories: 10,
     });
+    trainingService.completeExecise.and.returnValue(Promise.resolve());
+    trainingService.cancelExercise.and.returnValue(Promise.resolve());
     dialog = jasmine.createSpyObj<MatDialog>('MatDialog', ['open']);
+    snackBar = jasmine.createSpyObj<MatSnackBar>('MatSnackBar', ['open']);
+    const languageService = jasmine.createSpyObj<LanguageService>(
+      'LanguageService',
+      ['translate']
+    );
     dialogClosed = new Subject<boolean | undefined>();
     dialog.open.and.returnValue({
       afterClosed: () => dialogClosed.asObservable(),
@@ -34,6 +44,8 @@ describe('CurrentTrainingComponent', () => {
       providers: [
         { provide: TrainingService, useValue: trainingService },
         { provide: MatDialog, useValue: dialog },
+        { provide: MatSnackBar, useValue: snackBar },
+        { provide: LanguageService, useValue: languageService },
       ],
     })
       .overrideComponent(CurrentTrainingComponent, {

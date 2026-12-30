@@ -1,4 +1,10 @@
-import { BehaviorSubject, Subject, Subscription, timeout } from 'rxjs';
+import {
+  BehaviorSubject,
+  combineLatest,
+  Subject,
+  Subscription,
+  timeout,
+} from 'rxjs';
 import { Exercise } from '../models/exercise.model';
 import {
   AngularFirestore,
@@ -21,6 +27,7 @@ export class TrainingService {
   exercisesChanged = new BehaviorSubject<Exercise[]>([]);
   private availableExercises: Exercise[] = [];
   finishedExChanged = new Subject<Exercise[]>();
+  finishedExercisesError = new Subject<unknown>();
 
   constructor(
     private readonly db: AngularFirestore,
@@ -89,8 +96,8 @@ export class TrainingService {
     return { ...this.runningExercise };
   }
 
-  completeExecise() {
-    this.addDataToDatabase({
+  async completeExecise(): Promise<void> {
+    await this.addDataToDatabase({
       ...this.runningExercise!,
       date: new Date(),
       state: 'completed',
@@ -100,8 +107,8 @@ export class TrainingService {
     console.log(this.exercises);
   }
 
-  cancelExercise(progress: number) {
-    this.addDataToDatabase({
+  async cancelExercise(progress: number): Promise<void> {
+    await this.addDataToDatabase({
       ...this.runningExercise!,
       date: new Date(),
       state: 'canceled',
@@ -115,16 +122,40 @@ export class TrainingService {
 
   fetchCompleteOrCancelExercises() {
     this.finishedExercisesSub?.unsubscribe();
-    this.finishedExercisesSub = this.collection<Exercise>('finishedExercises')
-      .valueChanges()
-      .subscribe((exercises: Exercise[]) => {
+    this.fetchAvailableExercises();
+    this.finishedExercisesSub = combineLatest([
+      this.collection<Exercise>('finishedExercises').valueChanges(),
+      this.exercisesChanged,
+    ]).subscribe({
+      next: ([exercises, availableExercises]) => {
+        const englishNamesById = new Map(
+          availableExercises.map((exercise) => [exercise.id, exercise.nameEn])
+        );
+        const englishNamesByName = new Map(
+          availableExercises.map((exercise) => [exercise.name, exercise.nameEn])
+        );
         this.ngZone.run(() => {
-          this.finishedExChanged.next([...exercises]);
+          this.finishedExChanged.next(
+            exercises.map((exercise) => ({
+              ...exercise,
+              nameEn:
+                englishNamesById.get(exercise.id) ??
+                englishNamesByName.get(exercise.name) ??
+                exercise.nameEn,
+            }))
+          );
         });
-      });
+      },
+      error: (error: unknown) => {
+        console.error('Failed to load workout history:', error);
+        this.ngZone.run(() => this.finishedExercisesError.next(error));
+      },
+    });
   }
 
-  private addDataToDatabase(exercise: Exercise) {
-    void this.collection<Exercise>('finishedExercises').add(exercise);
+  private addDataToDatabase(exercise: Exercise): Promise<void> {
+    return this.collection<Exercise>('finishedExercises')
+      .add(exercise)
+      .then(() => undefined);
   }
 }

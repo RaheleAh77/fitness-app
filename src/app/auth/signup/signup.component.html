@@ -41,7 +41,10 @@
           (ngSubmit)="onSubmit()"
           aria-labelledby="signup-title"
         >
-          <mat-form-field appearance="outline">
+          <mat-form-field
+            appearance="outline"
+            [floatLabel]="language === 'en' ? 'always' : 'auto'"
+          >
             <mat-label>{{ "auth.email" | translate }}</mat-label
             ><mat-icon matPrefix aria-hidden="true">mail_outline</mat-icon>
             <input
@@ -66,6 +69,7 @@
           </mat-form-field>
           <mat-form-field
             appearance="outline"
+            [floatLabel]="language === 'en' ? 'always' : 'auto'"
             [hintLabel]="'auth.passwordHint' | translate"
           >
             <mat-label>{{ "auth.password" | translate }}</mat-label

@@ -25,7 +25,7 @@
         <span
           class="step-number"
           [attr.aria-label]="'training.stepOne' | translate"
-          >۰۱</span
+          >{{ "training.stepNumber" | translate }}</span
         >
       </header>
       <form
@@ -43,6 +43,7 @@
           <mat-form-field
             appearance="outline"
             class="exercise-field"
+            [floatLabel]="floatLabel"
           >
             <mat-label>{{ "training.exercise" | translate }}</mat-label
             ><mat-icon matPrefix>directions_run</mat-icon>
@@ -53,7 +54,7 @@
               [placeholder]="'training.selectExercise' | translate"
             >
               @for (exercise of exercises; track exercise.id) {
-                <mat-option [value]="exercise.id">{{ exercise.name }}</mat-option>
+                <mat-option [value]="exercise.id">{{ exercise | exerciseName }}</mat-option>
               }
             </mat-select>
             @if (formTraining.controls['exercise']?.errors?.['required']) {
@@ -76,7 +77,7 @@
                 ) | translate
               }}</span
               ><strong>{{
-                selectedExercise?.name ||
+                (selectedExercise | exerciseName) ||
                   ("training.chooseFromList" | translate)
               }}</strong>
             </div>
@@ -109,7 +110,9 @@
           [disabled]="formTraining.invalid"
         >
           <span>{{ "training.start" | translate }}</span
-          ><mat-icon>arrow_back</mat-icon>
+          ><mat-icon aria-hidden="true">{{
+            "training.startArrow" | translate
+          }}</mat-icon>
         </button>
       </form>
     </div>
